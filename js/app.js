@@ -258,82 +258,6 @@
   }
 
   /* ---------- Selección: lo mejor, justo debajo de la portada ------- */
-  function pintarSeleccion() {
-    const el = $("#seleccion");
-    const lista = (C.seleccion || []).map((r) => {
-      const f = fotoRuta(r);
-      if (!f) return null;
-      const carpeta = String(r).split("/")[0];
-      const p = proyectos.find((x) => x.carpeta === carpeta);
-      return { foto: f, proyecto: p, alt: p ? p.titulo : "" };
-    }).filter(Boolean);
-    if (!lista.length || !el) return;
-    el.innerHTML = `
-      <header class="seleccion__cabecera">
-        <div>
-          <p class="etiqueta revelar">Lo mejor</p>
-          <h2 class="bloque__titulo revelar" id="tituloSeleccion">Selección</h2>
-        </div>
-        <div class="seleccion__flechas">
-          <button type="button" class="seleccion__flecha" data-sel="-1" aria-label="Fotos anteriores">←</button>
-          <button type="button" class="seleccion__flecha" data-sel="1" aria-label="Fotos siguientes">→</button>
-        </div>
-      </header>
-      <div class="seleccion__pista" tabindex="0" aria-label="Selección de fotografías">
-        ${lista.map((x, i) => `
-          <figure class="seleccion__item" style="--i:${i}; aspect-ratio:${x.foto.w} / ${x.foto.h}">
-            <button type="button" data-cursor="Ver" data-sel-foto="${i}" aria-label="Ampliar: ${esc(x.alt)}">
-              ${imagen(x.foto, { sizes: "(max-width: 760px) 80vw, 45vw", alt: esc(x.alt) })}
-            </button>
-            <figcaption>${x.proyecto ? `<a href="#proyecto/${x.proyecto.id}">${esc(x.proyecto.titulo)} →</a>` : ""}</figcaption>
-          </figure>`).join("")}
-      </div>
-      <div class="seleccion__pie">
-        <span class="seleccion__ayuda"><span>Desliza para ver más</span><i aria-hidden="true">→</i></span>
-        <div class="seleccion__progreso" aria-hidden="true"><span></span></div>
-        <span class="seleccion__cuenta" aria-hidden="true">01 / ${dos(lista.length)}</span>
-      </div>`;
-    el.hidden = false;
-    const pista = $(".seleccion__pista", el);
-    const barra = $(".seleccion__progreso span", el);
-    const cuenta = $(".seleccion__cuenta", el);
-    const ayuda = $(".seleccion__ayuda", el);
-    const items = $$(".seleccion__item", el);
-    let pend = false;
-    const progreso = () => {
-      pend = false;
-      const max = pista.scrollWidth - pista.clientWidth;
-      const f = max > 0 ? pista.scrollLeft / max : 1;
-      barra.style.transform = `scaleX(${Math.max(0.06, f)})`;
-      const borde = pista.getBoundingClientRect().left;
-      let n = 0;
-      items.forEach((it, k) => { if (it.getBoundingClientRect().left - borde < pista.clientWidth * 0.5) n = k; });
-      cuenta.textContent = `${dos(n + 1)} / ${dos(items.length)}`;
-      if (pista.scrollLeft > 30) ayuda.classList.add("seleccion__ayuda--oculta");
-    };
-    pista.addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(progreso); } }, { passive: true });
-    progreso();
-    // Pequeño «empujón» la primera vez que se ve, para insinuar que se desliza
-    if (!movimientoReducido) {
-      const io = new IntersectionObserver((e) => {
-        if (!e[0].isIntersecting) return;
-        io.disconnect();
-        setTimeout(() => {
-          if (pista.scrollLeft > 0) return;
-          pista.scrollTo({ left: 90, behavior: "smooth" });
-          setTimeout(() => { if (pista.scrollLeft <= 95) pista.scrollTo({ left: 0, behavior: "smooth" }); }, 700);
-        }, 900);
-      }, { threshold: 0.5 });
-      io.observe(pista);
-    }
-    $$("[data-sel]", el).forEach((b) => b.addEventListener("click", () => {
-      pista.scrollBy({ left: Number(b.dataset.sel) * pista.clientWidth * 0.8, behavior: movimientoReducido ? "auto" : "smooth" });
-    }));
-    $$("[data-sel-foto]", el).forEach((b) => b.addEventListener("click", () => {
-      abrirVisor(lista.map((x) => ({ foto: x.foto, alt: x.alt })), Number(b.dataset.selFoto), b);
-    }));
-  }
-
   function pintarProyectos() {
     const lista = $("#listaSecciones");
     const filtros = $("#filtros");
@@ -428,8 +352,6 @@
     };
     return `
       <article class="ficha">
-        ${p.portada ? `<button type="button" class="ficha__portada" data-cursor="Ver" data-foto="${Math.max(0, p.orden.indexOf(p.portada))}" aria-label="Ampliar la foto principal">
-          ${imagen(p.portada, { sizes: "100vw", alt: p.titulo || "", perezosa: false })}</button>` : ""}
         <p class="etiqueta ficha__seccion">${esc(p.seccion.titulo || "")} · ${dos(p.n)}</p>
         <h2 class="ficha__titulo" id="proyectoTitulo">${lleno(p.titulo) ? esc(p.titulo) : pendiente("título")}</h2>
         <dl class="ficha__datos">${dato("Cliente", p.cliente, true)}${dato("Año", p.año, true)}${dato("Papel", p.papel)}</dl>
@@ -491,7 +413,7 @@
       if (img.complete) img.classList.add("cargada");
       else img.addEventListener("load", () => img.classList.add("cargada"));
     });
-    $$(".galeria button, .ficha__portada", contenido).forEach((b) => b.addEventListener("click", () => {
+    $$(".galeria button", contenido).forEach((b) => b.addEventListener("click", () => {
       abrirVisor(p.orden.map((f) => ({ foto: f, alt: p.titulo })), Number(b.dataset.foto), b);
     }));
     panel.scrollTop = 0;
@@ -650,20 +572,31 @@
     c.innerHTML = "<span></span>";
     document.body.appendChild(c);
     const txt = c.firstChild;
-    let x = 0, y = 0, cx = 0, cy = 0, pintando = false;
-    const bucle = () => {
-      cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
-      c.style.transform = `translate(${cx}px, ${cy}px)`;
-      if (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) requestAnimationFrame(bucle); else pintando = false;
-    };
-    document.addEventListener("pointermove", (e) => {
-      x = e.clientX; y = e.clientY;
-      const t = e.target.closest("[data-cursor]");
+    let x = -200, y = -200, dentro = false, revisando = false;
+    // Activa el círculo solo si lo que hay bajo el puntero es una foto o vídeo
+    const activar = (nodo) => {
+      const t = dentro && nodo && nodo.closest ? nodo.closest("[data-cursor]") : null;
       c.classList.toggle("cursor--activo", !!t);
-      if (t) txt.textContent = t.dataset.cursor;
-      if (!pintando) { pintando = true; requestAnimationFrame(bucle); }
+      if (t && txt.textContent !== t.dataset.cursor) txt.textContent = t.dataset.cursor;
+    };
+    // Sigue al ratón exactamente, sin retardo ni inercia
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      x = e.clientX; y = e.clientY; dentro = true;
+      c.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      activar(e.target);
     }, { passive: true });
-    document.addEventListener("pointerleave", () => c.classList.remove("cursor--activo"));
+    // Al desplazar con la rueda o con dos dedos en el touchpad, lo que hay bajo
+    // el puntero cambia sin mover el ratón: se vuelve a comprobar
+    const revisar = () => {
+      if (revisando) return;
+      revisando = true;
+      requestAnimationFrame(() => { revisando = false; activar(document.elementFromPoint(x, y)); });
+    };
+    window.addEventListener("scroll", revisar, { passive: true, capture: true });
+    window.addEventListener("wheel", revisar, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => { dentro = false; c.classList.remove("cursor--activo"); });
+    window.addEventListener("blur", () => c.classList.remove("cursor--activo"));
   }
 
   /* ---------- Animación al pulsar ---------------------------------- */
@@ -736,7 +669,7 @@
     const io = new IntersectionObserver((entradas) => {
       entradas.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    $$(".revelar, .tarjeta, .seleccion__item").forEach((el) => io.observe(el));
+    $$(".revelar, .tarjeta").forEach((el) => io.observe(el));
 
     const cabecera = $("#cabecera");
     const alHacerScroll = () => cabecera.classList.toggle("cabecera--solida", window.scrollY > window.innerHeight * 0.6);
@@ -829,7 +762,7 @@
     pintar();
   }
 
-  // Tira de película entre la Selección y los proyectos: avanza con el scroll
+  // Tira de película antes de los proyectos: corre sola de izquierda a derecha
   function tiraDePelicula() {
     const ancla = $("#proyectos");
     if (!ancla || !secciones.length) return;
@@ -841,47 +774,12 @@
     tira.innerHTML = `<div class="tira__pista">${fila}${fila}${fila}</div>`;
     ancla.parentNode.insertBefore(tira, ancla);
     if (movimientoReducido) return;
+    // Velocidad constante (px por segundo) y en bucle continuo
     const pista = $(".tira__pista", tira);
-    let x = 0, ultimoY = scrollY, velocidad = 0, visible = false, corriendo = false;
-    new IntersectionObserver((e) => {
-      visible = e[0].isIntersecting;
-      if (visible && !corriendo) { corriendo = true; ultimoY = scrollY; requestAnimationFrame(bucle); }
-    }).observe(tira);
-    const bucle = () => {
-      if (!visible || document.hidden) { corriendo = false; return; }
-      const dy = scrollY - ultimoY; ultimoY = scrollY;
-      velocidad += (dy * 0.25 - velocidad) * 0.1;
-      if (visible) {
-        x -= 0.6 + velocidad;
-        const ancho = pista.scrollWidth / 3;
-        if (x < -ancho) x += ancho;
-        if (x > 0) x -= ancho;
-        pista.style.transform = `translateX(${x}px) skewX(${Math.max(-12, Math.min(12, -velocidad * 0.6))}deg)`;
-      }
-      requestAnimationFrame(bucle);
-    };
-  }
-
-  // Botones «magnéticos»: se acercan un poco al ratón
-  function botonesMagneticos() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || movimientoReducido) return;
-    let ultimo = null, pendiente = false;
-    document.addEventListener("pointermove", (e) => {
-      ultimo = e;
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(() => { pendiente = false; mover(ultimo); });
-    }, { passive: true });
-    const mover = (e) => {
-      $$(".seleccion__flecha, .cerrar, .portada__bajar, .contacto__correo").forEach((b) => {
-        const r = b.getBoundingClientRect();
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy);
-        const alcance = Math.max(r.width, r.height) * 1.2;
-        const t = d < alcance ? `${dx * 0.25}px ${dy * 0.25}px` : "0px 0px";
-        if (b.style.translate !== t) b.style.translate = t;
-      });
-    };
+    const ajustar = () => { pista.style.setProperty("--duracion", `${(pista.scrollWidth / 3) / 80}s`); };
+    ajustar();
+    document.fonts && document.fonts.ready.then(ajustar);
+    tira.classList.add("tira--bucle");
   }
 
   /* ---------- Intro: entrar a través del logo de Dream Films --------- */
@@ -1021,7 +919,6 @@
   pintarTextos();
   pintarPortada();
   pintarProyectos();
-  pintarSeleccion();
   cursorVer();
   pintarProximamente();
   ondasAlPulsar();
@@ -1033,7 +930,6 @@
   tiraDePelicula();
   titulosDescifrados();
   codigoDeTiempo();
-  botonesMagneticos();
   if (location.hash.startsWith("#proyecto/")) segunHash();
   intro();
 })();
