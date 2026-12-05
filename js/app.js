@@ -170,8 +170,10 @@
       if (!movimientoReducido) {
         const diapos = $$(".secuencia__diapo", fondo);
         let n = 0;
+        let portadaVisible = true;
+        new IntersectionObserver((e) => { portadaVisible = e[0].isIntersecting; }).observe(fondo);
         setInterval(() => {
-          if (document.hidden) return;
+          if (document.hidden || !portadaVisible) return;
           diapos[n].classList.remove("activa");
           n = (n + 1) % diapos.length;
           diapos[n].classList.add("activa");
@@ -804,9 +806,13 @@
     ancla.parentNode.insertBefore(tira, ancla);
     if (movimientoReducido) return;
     const pista = $(".tira__pista", tira);
-    let x = 0, ultimoY = scrollY, velocidad = 0, visible = false;
-    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(tira);
+    let x = 0, ultimoY = scrollY, velocidad = 0, visible = false, corriendo = false;
+    new IntersectionObserver((e) => {
+      visible = e[0].isIntersecting;
+      if (visible && !corriendo) { corriendo = true; ultimoY = scrollY; requestAnimationFrame(bucle); }
+    }).observe(tira);
     const bucle = () => {
+      if (!visible || document.hidden) { corriendo = false; return; }
       const dy = scrollY - ultimoY; ultimoY = scrollY;
       velocidad += (dy * 0.25 - velocidad) * 0.1;
       if (visible) {
@@ -818,21 +824,28 @@
       }
       requestAnimationFrame(bucle);
     };
-    requestAnimationFrame(bucle);
   }
 
   // Botones «magnéticos»: se acercan un poco al ratón
   function botonesMagneticos() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || movimientoReducido) return;
+    let ultimo = null, pendiente = false;
     document.addEventListener("pointermove", (e) => {
+      ultimo = e;
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => { pendiente = false; mover(ultimo); });
+    }, { passive: true });
+    const mover = (e) => {
       $$(".seleccion__flecha, .cerrar, .portada__bajar, .contacto__correo").forEach((b) => {
         const r = b.getBoundingClientRect();
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy);
         const alcance = Math.max(r.width, r.height) * 1.2;
-        b.style.translate = d < alcance ? `${dx * 0.25}px ${dy * 0.25}px` : "0px 0px";
+        const t = d < alcance ? `${dx * 0.25}px ${dy * 0.25}px` : "0px 0px";
+        if (b.style.translate !== t) b.style.translate = t;
       });
-    }, { passive: true });
+    };
   }
 
   /* ---------- Intro: entrar a través del logo de Dream Films --------- */
@@ -951,10 +964,8 @@
       const quitar = () => {
         el.remove();
         if ($("#ventanaProyecto").hidden) document.body.classList.remove("bloqueado");
-        // Apertura en stop motion, encadenada sin cortes con la intro
-        document.body.classList.add("stop-motion");
-        $$(".portada *").flatMap((n) => n.getAnimations()).forEach((a) => { a.currentTime = 0; a.play(); });
-        setTimeout(() => document.body.classList.remove("stop-motion"), 3200);
+        // La portada se abre justo al terminar la intro, sin cortes
+        animPortada.forEach((a) => { a.currentTime = 0; a.play(); });
       };
       if (rapido) {
         anims.forEach((a) => a.pause());
