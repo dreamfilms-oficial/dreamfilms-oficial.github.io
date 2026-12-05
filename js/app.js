@@ -404,6 +404,58 @@
     });
   }
 
+
+  /* ---------- Sonidos de la web: un golpe grave y suave al abrir ------ */
+  // Solo suena tras un clic (el navegador no deja sonar antes) y respeta
+  // si la visita silenció la intro.
+  const sonidoWeb = (() => {
+    let ctx = null, master = null, ruidoBuf = null;
+    const callado = () => { try { return sessionStorage.getItem("sonidoWeb") === "no"; } catch (_) { return false; } };
+    const preparar = () => {
+      if (ctx) return ctx;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      try { ctx = new Ctx(); } catch (_) { return null; }
+      master = ctx.createGain(); master.gain.value = 0.55;
+      master.connect(ctx.destination);
+      ruidoBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = ruidoBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      return ctx;
+    };
+    const tocar = (fuerza, aire) => {
+      if (callado()) return;
+      if (!preparar()) return;
+      ctx.resume().then(() => {
+        if (ctx.state !== "running") return;
+        const t = ctx.currentTime + 0.01;
+        // Golpe grave (sub que cae de 90 a 38 Hz)
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.5 * fuerza, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        const o = ctx.createOscillator(); o.type = "sine";
+        o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.8);
+        o.connect(g).connect(master); o.start(t); o.stop(t + 1);
+        // Aire suave (como una puerta de sala de cine que se abre)
+        const ga = ctx.createGain();
+        ga.gain.setValueAtTime(0.0001, t);
+        ga.gain.exponentialRampToValueAtTime(0.06 * aire, t + 0.08);
+        ga.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.2;
+        bp.frequency.setValueAtTime(400, t); bp.frequency.exponentialRampToValueAtTime(1600, t + 0.5);
+        const n = ctx.createBufferSource(); n.buffer = ruidoBuf;
+        n.connect(bp).connect(ga).connect(master); n.start(t); n.stop(t + 0.6);
+      }).catch(() => {});
+    };
+    return {
+      abrir: () => tocar(1, 1),        // al abrir un proyecto
+      cambiar: () => tocar(0.55, 0.8), // al pasar al siguiente proyecto
+      foto: () => tocar(0.4, 0.5),     // al ampliar una foto
+      callar: (si) => { try { sessionStorage.setItem("sonidoWeb", si ? "no" : "si"); } catch (_) {} }
+    };
+  })();
+
   function abrirProyecto(p) {
     clearTimeout(cierreVentana);
     const contenido = $("#proyectoContenido");
@@ -417,6 +469,7 @@
       abrirVisor(p.orden.map((f) => ({ foto: f, alt: p.titulo })), Number(b.dataset.foto), b);
     }));
     panel.scrollTop = 0;
+    if (ventana.hidden) sonidoWeb.abrir(); else sonidoWeb.cambiar();
     if (ventana.hidden) {
       focoPrevio = document.activeElement;
       ventana.hidden = false;
@@ -498,6 +551,7 @@
     clearTimeout(cierreVisor); // si se reabre justo al cerrar, que no se vacíe
     elementos = lista;
     focoVisor = desde || document.activeElement;
+    if (visor.hidden) sonidoWeb.foto();
     visor.hidden = false;
     document.body.classList.add("bloqueado");
     mostrar(i);
@@ -1004,7 +1058,7 @@
         const activar = (e) => {
           if (e && e.target.closest(".intro__saltar")) return;
           if (audio.estado() === "running" && el.classList.contains("intro--sonando")) {
-            if (e && e.target.closest(".intro__sonido")) { silencio = !silencio; audio.silenciar(silencio); textoSonido.textContent = silencio ? "Activar sonido" : "Silenciar"; botonSonido.setAttribute("aria-pressed", String(!silencio)); }
+            if (e && e.target.closest(".intro__sonido")) { silencio = !silencio; audio.silenciar(silencio); sonidoWeb.callar(silencio); textoSonido.textContent = silencio ? "Activar sonido" : "Silenciar"; botonSonido.setAttribute("aria-pressed", String(!silencio)); }
             return;
           }
           audio.empezar((performance.now() - inicioIntro) / 1000).then((ok) => { if (ok) marcarSonando(); });
