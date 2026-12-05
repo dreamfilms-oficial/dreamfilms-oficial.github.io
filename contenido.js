@@ -37,12 +37,17 @@ window.CONTENIDO = {
   // «Selección»: lo mejor, justo debajo de la portada. "carpeta/archivo".
   seleccion: [
     "retrato-bicolor/01.jpg",
+    "la-celestina/01.jpg",
     "personajes/05.jpg",
+    "bodas/07.jpg",
     "bodas/04.jpg",
+    "gala/01.jpg",
     "la-celestina/00.jpg",
+    "pobreza/01.jpg",
     "circo-y-danza/01.jpg",
-    "parejas/01.jpg",
+    "parejas/09.jpg",
     "asfixia/01.jpg",
+    "esad/05.jpg",
     "bisuteria/01.jpg"
   ],
 

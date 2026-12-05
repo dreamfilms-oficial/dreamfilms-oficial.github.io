@@ -338,7 +338,7 @@
                   <span class="tarjeta__num">${dos(p.n)}</span>
                   <div>
                     <h4 class="tarjeta__titulo">${lleno(p.titulo) ? esc(p.titulo) : pendiente("título")}</h4>
-                    <p class="tarjeta__meta">${[p.cliente, p.año].filter(lleno).map(esc).join(" · ")}</p>
+                    <p class="tarjeta__meta">${[p.cliente, p.año, p.fotos.length && p.fotos.every((f) => f.bn) ? "Blanco y negro" : ""].filter(lleno).map(esc).join(" · ")}</p>
                   </div>
                 </div>
               </a>
@@ -379,19 +379,31 @@
     const dato = (titulo, valor, opcional = false) => lleno(valor)
       ? `<div><dt>${titulo}</dt><dd>${esc(valor)}</dd></div>`
       : (opcional ? "" : `<div><dt>${titulo}</dt><dd>${pendiente(titulo.toLowerCase())}</dd></div>`);
-    const columnas = p.fotos.length === 1 ? 1 : p.fotos.length >= 5 ? 3 : 2;
-    const sizes = columnas === 1 ? "100vw" : columnas === 3 ? "(min-width: 1100px) 33vw, (min-width: 560px) 50vw, 100vw" : "(min-width: 560px) 50vw, 100vw";
+    const color = p.fotos.filter((f) => !f.bn), bn = p.fotos.filter((f) => f.bn);
+    const mezcla = color.length > 0 && bn.length > 0;
+    p.orden = mezcla ? [...color, ...bn] : p.fotos;
+    const galeria = (lista, desde) => {
+      const columnas = lista.length === 1 ? 1 : lista.length >= 5 ? 3 : 2;
+      const sizes = columnas === 1 ? "100vw" : columnas === 3 ? "(min-width: 1100px) 33vw, (min-width: 560px) 50vw, 100vw" : "(min-width: 560px) 50vw, 100vw";
+      return `<div class="galeria galeria--${columnas}">${lista.map((f, k) =>
+        `<button type="button" data-cursor="Ver" data-foto="${desde + k}" aria-label="Ampliar foto ${desde + k + 1} de ${p.orden.length}">${imagen(f, { sizes, alt: `${p.titulo || ""} — foto ${desde + k + 1}` })}</button>`).join("")}</div>`;
+    };
     return `
       <article class="ficha">
-        ${p.portada ? `<button type="button" class="ficha__portada" data-cursor="Ver" data-foto="${Math.max(0, p.fotos.indexOf(p.portada))}" aria-label="Ampliar la foto principal">
+        ${p.portada ? `<button type="button" class="ficha__portada" data-cursor="Ver" data-foto="${Math.max(0, p.orden.indexOf(p.portada))}" aria-label="Ampliar la foto principal">
           ${imagen(p.portada, { sizes: "100vw", alt: p.titulo || "", perezosa: false })}</button>` : ""}
         <p class="etiqueta ficha__seccion">${esc(p.seccion.titulo || "")} · ${dos(p.n)}</p>
         <h2 class="ficha__titulo" id="proyectoTitulo">${lleno(p.titulo) ? esc(p.titulo) : pendiente("título")}</h2>
         <dl class="ficha__datos">${dato("Cliente", p.cliente, true)}${dato("Año", p.año, true)}${dato("Papel", p.papel)}</dl>
         ${lleno(p.descripcion) ? `<p class="ficha__descripcion">${esc(p.descripcion)}</p>` : ""}
         ${p.videos.length ? `<div class="ficha__videos">${p.videos.map((v, k) => htmlVideo(v, p.portada, p, k)).join("")}</div>` : ""}
-        ${p.fotos.length ? `<div class="galeria galeria--${columnas}">${p.fotos.map((f, k) =>
-          `<button type="button" data-cursor="Ver" data-foto="${k}" aria-label="Ampliar foto ${k + 1} de ${p.fotos.length}">${imagen(f, { sizes, alt: `${p.titulo || ""} — foto ${k + 1}` })}</button>`).join("")}</div>` : ""}
+        ${p.fotos.length ? (mezcla
+          ? `${galeria(color, 0)}
+             <div class="bn">
+               <div class="bn__cabecera"><span class="bn__muestra" aria-hidden="true"></span><h3 class="bn__titulo">En blanco y negro</h3><span class="bn__cuenta">${dos(bn.length)}</span></div>
+               ${galeria(bn, color.length)}
+             </div>`
+          : galeria(p.fotos, 0)) : ""}
         ${!p.fotos.length && !p.videos.length ? pendiente("fotos o vídeo del proyecto", "p") : ""}
         ${proyectos.length > 1 ? `
         <a class="ficha__siguiente" href="#proyecto/${sig.id}" data-cursor="Siguiente">
@@ -442,7 +454,7 @@
       else img.addEventListener("load", () => img.classList.add("cargada"));
     });
     $$(".galeria button, .ficha__portada", contenido).forEach((b) => b.addEventListener("click", () => {
-      abrirVisor(p.fotos.map((f) => ({ foto: f, alt: p.titulo })), Number(b.dataset.foto), b);
+      abrirVisor(p.orden.map((f) => ({ foto: f, alt: p.titulo })), Number(b.dataset.foto), b);
     }));
     panel.scrollTop = 0;
     if (ventana.hidden) {
@@ -521,7 +533,9 @@
     const sig = elementos[(actual + 1) % elementos.length];
     if (varios && sig.foto) { const im = new Image(); im.sizes = "100vw"; im.srcset = sig.foto.src.map(([f, w]) => `${f} ${w}w`).join(", "); }
   }
+  let cierreVisor = null;
   function abrirVisor(lista, i, desde) {
+    clearTimeout(cierreVisor); // si se reabre justo al cerrar, que no se vacíe
     elementos = lista;
     focoVisor = desde || document.activeElement;
     visor.hidden = false;
@@ -532,7 +546,7 @@
   }
   function cerrarVisor() {
     visor.classList.remove("abierto");
-    setTimeout(() => { visor.hidden = true; escena.innerHTML = ""; }, 350);
+    cierreVisor = setTimeout(() => { visor.hidden = true; escena.innerHTML = ""; }, 350);
     if (ventana.hidden) document.body.classList.remove("bloqueado");
     if (focoVisor) focoVisor.focus({ preventScroll: true });
   }
@@ -728,6 +742,99 @@
   }
 
 
+
+  /* ---------- Toques creativos para explorar ------------------------ */
+  // Descifra un texto como un código de cámara (letras al azar que se van fijando)
+  function descifrar(nodo, duracion = 700) {
+    if (movimientoReducido || nodo.dataset.descifrado) return;
+    nodo.dataset.descifrado = "1";
+    const final = nodo.textContent;
+    const signos = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/";
+    const pasos = Math.max(8, Math.round(duracion / 40));
+    let paso = 0;
+    nodo.setAttribute("aria-label", final);
+    const t = setInterval(() => {
+      paso++;
+      const fijas = Math.floor((paso / pasos) * final.length);
+      nodo.textContent = Array.from(final).map((c, i) => (c === " " || i < fijas ? c : signos[Math.floor(Math.random() * signos.length)])).join("");
+      if (paso >= pasos) { clearInterval(t); nodo.textContent = final; }
+    }, 40);
+  }
+  function titulosDescifrados() {
+    const io = new IntersectionObserver((entradas) => entradas.forEach((en) => {
+      if (en.isIntersecting) { descifrar(en.target); io.unobserve(en.target); }
+    }), { threshold: 0.6 });
+    $$(".seccion__titulo, .bloque__titulo, .proximo__titulo").forEach((t) => {
+      if (t.children.length === 0) io.observe(t);
+    });
+  }
+
+  // Código de tiempo que avanza con el scroll, como en el visor de una cámara
+  function codigoDeTiempo() {
+    const tc = document.createElement("div");
+    tc.className = "tc";
+    tc.setAttribute("aria-hidden", "true");
+    tc.innerHTML = `<span class="tc__rec">REC</span><span class="tc__valor">00:00:00:00</span>`;
+    document.body.appendChild(tc);
+    const valor = $(".tc__valor", tc);
+    const DURACION = 3 * 60 * 25; // 3 minutos a 25 fotogramas por segundo
+    let pendiente = false;
+    const pintar = () => {
+      pendiente = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const f = Math.round((max > 0 ? scrollY / max : 0) * DURACION);
+      const fps = f % 25, sec = Math.floor(f / 25) % 60, min = Math.floor(f / 1500) % 60;
+      valor.textContent = `00:${dos(min)}:${dos(sec)}:${dos(fps)}`;
+      tc.classList.toggle("tc--visible", scrollY > innerHeight * 0.5);
+    };
+    window.addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }, { passive: true });
+    pintar();
+  }
+
+  // Tira de película entre la Selección y los proyectos: avanza con el scroll
+  function tiraDePelicula() {
+    const ancla = $("#proyectos");
+    if (!ancla || !secciones.length) return;
+    const palabras = secciones.map((s) => s.titulo).filter(lleno);
+    const fila = palabras.map((p) => `<span>${esc(p)}</span><i aria-hidden="true">✦</i>`).join("");
+    const tira = document.createElement("div");
+    tira.className = "tira";
+    tira.setAttribute("aria-hidden", "true");
+    tira.innerHTML = `<div class="tira__pista">${fila}${fila}${fila}</div>`;
+    ancla.parentNode.insertBefore(tira, ancla);
+    if (movimientoReducido) return;
+    const pista = $(".tira__pista", tira);
+    let x = 0, ultimoY = scrollY, velocidad = 0, visible = false;
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(tira);
+    const bucle = () => {
+      const dy = scrollY - ultimoY; ultimoY = scrollY;
+      velocidad += (dy * 0.25 - velocidad) * 0.1;
+      if (visible) {
+        x -= 0.6 + velocidad;
+        const ancho = pista.scrollWidth / 3;
+        if (x < -ancho) x += ancho;
+        if (x > 0) x -= ancho;
+        pista.style.transform = `translateX(${x}px) skewX(${Math.max(-12, Math.min(12, -velocidad * 0.6))}deg)`;
+      }
+      requestAnimationFrame(bucle);
+    };
+    requestAnimationFrame(bucle);
+  }
+
+  // Botones «magnéticos»: se acercan un poco al ratón
+  function botonesMagneticos() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || movimientoReducido) return;
+    document.addEventListener("pointermove", (e) => {
+      $$(".seleccion__flecha, .cerrar, .portada__bajar, .contacto__correo").forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy);
+        const alcance = Math.max(r.width, r.height) * 1.2;
+        b.style.translate = d < alcance ? `${dx * 0.25}px ${dy * 0.25}px` : "0px 0px";
+      });
+    }, { passive: true });
+  }
+
   /* ---------- Intro: entrar a través del logo de Dream Films --------- */
   // Se ve una vez por visita (sesión). Se puede saltar con el botón o con Esc.
   // Para verla de nuevo: añade ?intro a la dirección.
@@ -748,12 +855,21 @@
       <div class="intro__escena">
         ${foto ? `<div class="intro__foto">${imagen(foto, { sizes: "(max-width: 760px) 70vw, 34vw", alt: "", perezosa: false })}</div>` : ""}
         <div class="intro__texto">
-          <p class="intro__nombre">${palabras.map((p, i) => `<span style="--i:${i}">${esc(p)}</span>`).join(" ")}</p>
+          <p class="intro__nombre" aria-label="${esc(C.nombre || "")}">${palabras.map((p) =>
+            `<span class="intro__palabra">${Array.from(p).map((l) => `<span class="intro__letra">${esc(l)}</span>`).join("")}</span>`).join(" ")}</p>
           <span class="intro__linea"></span>
           <p class="intro__rol">Filmmaker</p>
         </div>
       </div>
-      <div class="intro__logo"><img src="${esc(C.logo)}" alt="" width="881" height="394"><span class="intro__brillo"></span></div>
+      <div class="intro__haces" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="intro__logo">
+        <img class="intro__ab intro__ab--r" src="${esc(C.logo)}" alt="" width="881" height="394">
+        <img class="intro__ab intro__ab--c" src="${esc(C.logo)}" alt="" width="881" height="394">
+        <img class="intro__logo-img" src="${esc(C.logo)}" alt="" width="881" height="394">
+        <span class="intro__brillo"></span>
+      </div>
+      <div class="intro__destello" aria-hidden="true"></div>
+      <div class="intro__vineta" aria-hidden="true"></div>
       <div class="intro__grano"></div>
       <button type="button" class="intro__saltar">Saltar intro</button>`;
     document.body.appendChild(el);
@@ -770,6 +886,20 @@
       { duration: 1300, easing: "cubic-bezier(.16,1,.3,1)" });
     anima(brillo, [{ backgroundPosition: "160% 0" }, { backgroundPosition: "-60% 0" }],
       { duration: 1100, delay: 700, easing: "cubic-bezier(.4,0,.2,1)" });
+    // Haces de luz detrás del logo (girando muy despacio)
+    const haces = $(".intro__haces", el);
+    anima(haces, [{ opacity: 0, transform: "rotate(-8deg) scale(.9)" }, { opacity: 1, transform: "rotate(4deg) scale(1)", offset: .6 }, { opacity: 0, transform: "rotate(10deg) scale(1.6)" }],
+      { duration: 3300, delay: 200, easing: "cubic-bezier(.4,0,.2,1)" });
+    // Aberración cromática (lente) que crece al acelerar hacia el logo
+    $$(".intro__ab", el).forEach((ab, k) => {
+      const d = k === 0 ? 1 : -1;
+      anima(ab, [{ opacity: 0, transform: "translate(0,0)" }, { opacity: 0, transform: "translate(0,0)", offset: .35 },
+                 { opacity: .75, transform: `translate(${d * 3}px, ${-d * 1}px)` }],
+        { duration: 1700, delay: 1700, easing: "cubic-bezier(.7,0,.84,0)" });
+    });
+    // Destello al atravesar el logo
+    anima($(".intro__destello", el), [{ opacity: 0, transform: "scale(.6)" }, { opacity: .85, transform: "scale(1)", offset: .35 }, { opacity: 0, transform: "scale(1.3)" }],
+      { duration: 650, delay: 3050, easing: "ease-out" });
     // 2 · Viajamos hacia dentro del lazo izquierdo del infinito
     anima(logo, [{ transform: "scale(1)", filter: "blur(0px)", opacity: 1 },
                  { transform: "scale(2.4)", filter: "blur(0px)", opacity: 1, offset: .5 },
@@ -778,11 +908,27 @@
     // 3 · Al otro lado: tu foto y tu nombre
     anima(escena, [{ opacity: 0, transform: "scale(1.35)", filter: "blur(12px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0px)" }],
       { duration: 1400, delay: 3150, easing: "cubic-bezier(.16,1,.3,1)" });
-    $$(".intro__nombre span", el).forEach((sp, i) => anima(sp,
-      [{ opacity: 0, transform: "translateY(18px)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
-      { duration: 900, delay: 3550 + i * 140, easing: "cubic-bezier(.25,.46,.45,.94)" }));
-    anima($(".intro__linea", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 700, delay: 4000, easing: "cubic-bezier(.16,1,.3,1)" });
-    anima($(".intro__rol", el), [{ opacity: 0, letterSpacing: ".1em" }, { opacity: 1, letterSpacing: ".5em" }], { duration: 1000, delay: 4150, easing: "ease-out" });
+    // El nombre entra letra a letra: de desenfocado a nítido
+    $$(".intro__letra", el).forEach((l, i) => anima(l,
+      [{ opacity: 0, transform: "translateY(.35em)", filter: "blur(10px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
+      { duration: 800, delay: 3450 + i * 38, easing: "cubic-bezier(.16,1,.3,1)" }));
+    anima($(".intro__linea", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 700, delay: 4150, easing: "cubic-bezier(.16,1,.3,1)" });
+    // «FILMMAKER» se descifra como un código de cámara
+    const rol = $(".intro__rol", el);
+    const palabraRol = rol.textContent;
+    const signos = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/:";
+    anima(rol, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 4200, easing: "ease-out" });
+    const inicioRol = setTimeout(() => {
+      let paso = 0;
+      const total = 16;
+      const cifra = setInterval(() => {
+        paso++;
+        rol.textContent = Array.from(palabraRol).map((c, i) => (i < (paso / total) * palabraRol.length ? c : signos[Math.floor(Math.random() * signos.length)])).join("");
+        if (paso >= total) { clearInterval(cifra); rol.textContent = palabraRol; }
+      }, 45);
+      temporizadores.push(cifra);
+    }, 4200);
+    const temporizadores = [inicioRol];
     // 4 · Nos adentramos en la foto y entramos en la web
     anima(escena, [{ transform: "scale(1)", opacity: 1, filter: "blur(0px)" }, { transform: "scale(2.2)", opacity: 0, filter: "blur(8px)" }],
       { duration: 1100, delay: 5600, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
@@ -794,6 +940,7 @@
       if (cerrado) return;
       cerrado = true;
       document.removeEventListener("keydown", teclas);
+      temporizadores.forEach((t) => { clearTimeout(t); clearInterval(t); });
       const quitar = () => {
         el.remove();
         if ($("#ventanaProyecto").hidden) document.body.classList.remove("bloqueado");
@@ -825,6 +972,10 @@
   avisoBorrador();
   menuMovil();
   animacionesScroll();
+  tiraDePelicula();
+  titulosDescifrados();
+  codigoDeTiempo();
+  botonesMagneticos();
   if (location.hash.startsWith("#proyecto/")) segunHash();
   intro();
 })();

@@ -14,7 +14,8 @@ window.FOTOS = {
      "img/_portada-movil/1-1400.webp",
      1400
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "2.jpg",
@@ -29,7 +30,8 @@ window.FOTOS = {
      "img/_portada-movil/2-1400.webp",
      980
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "3.jpg",
@@ -44,7 +46,8 @@ window.FOTOS = {
      "img/_portada-movil/3-1400.webp",
      1400
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "4.jpg",
@@ -59,7 +62,8 @@ window.FOTOS = {
      "img/_portada-movil/4-1400.webp",
      1400
     ]
-   ]
+   ],
+   "bn": true
   }
  ],
  "_web": [
@@ -84,7 +88,8 @@ window.FOTOS = {
      "img/_web/portada-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "sobre-mi.jpg",
@@ -99,7 +104,8 @@ window.FOTOS = {
      "img/_web/sobre-mi-1517.webp",
      1080
     ]
-   ]
+   ],
+   "bn": true
   }
  ],
  "asfixia": [
@@ -587,7 +593,8 @@ window.FOTOS = {
      "img/bodas/06-2048.webp",
      1266
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "07.jpg",
@@ -606,7 +613,8 @@ window.FOTOS = {
      "img/bodas/07-2048.webp",
      2048
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "08.jpg",
@@ -625,7 +633,8 @@ window.FOTOS = {
      "img/bodas/08-2048.webp",
      2048
     ]
-   ]
+   ],
+   "bn": true
   }
  ],
  "circo-y-danza": [
@@ -767,7 +776,8 @@ window.FOTOS = {
      "img/esad/03-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "04.jpg",
@@ -790,7 +800,8 @@ window.FOTOS = {
      "img/esad/04-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "05.jpg",
@@ -813,7 +824,8 @@ window.FOTOS = {
      "img/esad/05-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "06.jpg",
@@ -999,7 +1011,8 @@ window.FOTOS = {
      "img/gala/01-3200.webp",
      2133
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "02.jpg",
@@ -1070,7 +1083,8 @@ window.FOTOS = {
      "img/gervasio-sanchez/01-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "02.jpg",
@@ -1093,7 +1107,8 @@ window.FOTOS = {
      "img/gervasio-sanchez/02-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "03.jpg",
@@ -1116,7 +1131,8 @@ window.FOTOS = {
      "img/gervasio-sanchez/03-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "04.jpg",
@@ -1139,7 +1155,8 @@ window.FOTOS = {
      "img/gervasio-sanchez/04-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "05.jpg",
@@ -1162,7 +1179,8 @@ window.FOTOS = {
      "img/gervasio-sanchez/05-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "06.jpg",
@@ -1185,7 +1203,8 @@ window.FOTOS = {
      "img/gervasio-sanchez/06-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "07.jpg",
@@ -1208,7 +1227,8 @@ window.FOTOS = {
      "img/gervasio-sanchez/07-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   }
  ],
  "la-celestina": [
@@ -1256,7 +1276,8 @@ window.FOTOS = {
      "img/la-celestina/01-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "02.jpg",
@@ -1279,7 +1300,8 @@ window.FOTOS = {
      "img/la-celestina/02-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "03.jpg",
@@ -1302,7 +1324,8 @@ window.FOTOS = {
      "img/la-celestina/03-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   }
  ],
  "parejas": [
@@ -1350,7 +1373,8 @@ window.FOTOS = {
      "img/parejas/02-3200.webp",
      2560
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "03.jpg",
@@ -1511,7 +1535,8 @@ window.FOTOS = {
      "img/parejas/09-3200.webp",
      2560
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "10.jpg",
@@ -1695,7 +1720,8 @@ window.FOTOS = {
      "img/parejas/17-3200.webp",
      2560
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "18.jpg",
@@ -2412,7 +2438,8 @@ window.FOTOS = {
      "img/pobreza/01-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "02.jpg",
@@ -2435,7 +2462,8 @@ window.FOTOS = {
      "img/pobreza/02-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "03.jpg",
@@ -2458,7 +2486,8 @@ window.FOTOS = {
      "img/pobreza/03-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "04.jpg",
@@ -2481,7 +2510,8 @@ window.FOTOS = {
      "img/pobreza/04-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "05.jpg",
@@ -2504,7 +2534,8 @@ window.FOTOS = {
      "img/pobreza/05-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "06.jpg",
@@ -2527,7 +2558,8 @@ window.FOTOS = {
      "img/pobreza/06-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "07.jpg",
@@ -2550,7 +2582,8 @@ window.FOTOS = {
      "img/pobreza/07-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "08.jpg",
@@ -2573,7 +2606,8 @@ window.FOTOS = {
      "img/pobreza/08-3200.webp",
      3200
     ]
-   ]
+   ],
+   "bn": true
   },
   {
    "archivo": "09.jpg",
@@ -2596,7 +2630,8 @@ window.FOTOS = {
      "img/pobreza/09-3200.webp",
      2133
     ]
-   ]
+   ],
+   "bn": true
   }
  ],
  "portadas-video": [

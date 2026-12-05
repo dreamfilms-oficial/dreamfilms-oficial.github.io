@@ -80,6 +80,19 @@ def preparar(origen: Path, carpeta_destino: Path, base: str, rehacer: bool):
         return salida, im
 
 
+def es_blanco_y_negro(ruta: Path) -> bool:
+    """True si la foto es en blanco y negro: en los píxeles con luz, los tres
+    canales (R, G, B) son prácticamente iguales."""
+    try:
+        with Image.open(ruta) as im:
+            pequena = im.convert("RGB").resize((120, 120))
+            r, g, b = (list(c.getdata()) for c in pequena.split())
+            dif = [max(x) - min(x) for x in zip(r, g, b) if max(x) > 40]
+            return bool(dif) and sum(dif) / len(dif) < 3
+    except Exception:
+        return False
+
+
 def imagen_compartir(im: Image.Image, destino: Path):
     """Recorte 1200x630 para la vista previa en redes y WhatsApp."""
     copia = ImageOps.fit(im.convert("RGB"), (1200, 630), Image.LANCZOS, centering=(0.5, 0.45))
@@ -115,7 +128,10 @@ def main():
                 continue
             generados.update(Path(r).name for r, _, _ in tamanos)
             _, w, h = tamanos[-1]
-            lista.append({"archivo": f.name, "w": w, "h": h, "src": [[r, tw] for r, tw, _ in tamanos]})
+            entrada = {"archivo": f.name, "w": w, "h": h, "src": [[r, tw] for r, tw, _ in tamanos]}
+            if es_blanco_y_negro(RAIZ / tamanos[0][0]):
+                entrada["bn"] = True
+            lista.append(entrada)
             if nombre == "_web":
                 hay_compartir = any(limpio(x.stem) == "compartir" for x in archivos)
                 if base == "compartir" or (base == "portada" and not hay_compartir):
