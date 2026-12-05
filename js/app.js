@@ -287,9 +287,45 @@
             </button>
             <figcaption>${x.proyecto ? `<a href="#proyecto/${x.proyecto.id}">${esc(x.proyecto.titulo)} →</a>` : ""}</figcaption>
           </figure>`).join("")}
+      </div>
+      <div class="seleccion__pie">
+        <span class="seleccion__ayuda"><span>Desliza para ver más</span><i aria-hidden="true">→</i></span>
+        <div class="seleccion__progreso" aria-hidden="true"><span></span></div>
+        <span class="seleccion__cuenta" aria-hidden="true">01 / ${dos(lista.length)}</span>
       </div>`;
     el.hidden = false;
     const pista = $(".seleccion__pista", el);
+    const barra = $(".seleccion__progreso span", el);
+    const cuenta = $(".seleccion__cuenta", el);
+    const ayuda = $(".seleccion__ayuda", el);
+    const items = $$(".seleccion__item", el);
+    let pend = false;
+    const progreso = () => {
+      pend = false;
+      const max = pista.scrollWidth - pista.clientWidth;
+      const f = max > 0 ? pista.scrollLeft / max : 1;
+      barra.style.transform = `scaleX(${Math.max(0.06, f)})`;
+      const borde = pista.getBoundingClientRect().left;
+      let n = 0;
+      items.forEach((it, k) => { if (it.getBoundingClientRect().left - borde < pista.clientWidth * 0.5) n = k; });
+      cuenta.textContent = `${dos(n + 1)} / ${dos(items.length)}`;
+      if (pista.scrollLeft > 30) ayuda.classList.add("seleccion__ayuda--oculta");
+    };
+    pista.addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(progreso); } }, { passive: true });
+    progreso();
+    // Pequeño «empujón» la primera vez que se ve, para insinuar que se desliza
+    if (!movimientoReducido) {
+      const io = new IntersectionObserver((e) => {
+        if (!e[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => {
+          if (pista.scrollLeft > 0) return;
+          pista.scrollTo({ left: 90, behavior: "smooth" });
+          setTimeout(() => { if (pista.scrollLeft <= 95) pista.scrollTo({ left: 0, behavior: "smooth" }); }, 700);
+        }, 900);
+      }, { threshold: 0.5 });
+      io.observe(pista);
+    }
     $$("[data-sel]", el).forEach((b) => b.addEventListener("click", () => {
       pista.scrollBy({ left: Number(b.dataset.sel) * pista.clientWidth * 0.8, behavior: movimientoReducido ? "auto" : "smooth" });
     }));
