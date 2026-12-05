@@ -1207,3 +1207,44 @@ body::after { will-change: transform; }
   .tarjeta--revista:only-child { grid-column: 3 / span 8; }
   .rejilla--videos .tarjeta, .rejilla--videos .tarjeta:nth-child(n) { grid-column: auto; margin-top: 0; }
 }
+
+/* ---------- Puerta «Entrar» antes de la intro ----------------------- */
+.intro__puerta {
+  position: absolute; inset: 0; z-index: 5; background: rgb(10, 9, 9);
+  --ancho-logo: min(62vw, 560px);
+}
+.intro__puerta-logo {
+  position: absolute; left: 50%; top: 50%; width: var(--ancho-logo); height: auto;
+  translate: -50% -50%; opacity: .9;
+  animation: puerta-entra 1.4s cubic-bezier(.16, 1, .3, 1) both;
+}
+.intro__entrar {
+  position: absolute; left: 50%; top: calc(50% + var(--ancho-logo) * .2236 + clamp(30px, 6vh, 56px));
+  translate: -50% 0; min-width: 150px; min-height: 48px; padding: 0 30px;
+  border: 1px solid var(--acento); border-radius: 999px; color: var(--texto);
+  font-family: var(--mono); font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+  background: transparent; transition: background-color .3s, color .3s;
+  animation: puerta-entra 1.4s .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+.intro__entrar span { position: relative; left: .16em; }
+.intro__entrar::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--acento);
+  animation: puerta-pulso 2.4s 1.6s ease-out infinite; pointer-events: none;
+}
+@media (hover: hover) { .intro__entrar:hover { background: var(--acento); color: #fff; } }
+.intro__entrar:focus-visible { outline: 2px solid var(--texto); outline-offset: 4px; }
+.intro__aviso {
+  position: absolute; left: 50%; top: calc(50% + var(--ancho-logo) * .2236 + clamp(30px, 6vh, 56px) + 70px);
+  translate: -50% 0; margin: 0; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--texto-suave);
+  animation: puerta-entra 1.4s .6s cubic-bezier(.16, 1, .3, 1) both;
+}
+.intro__aviso .intro__ondas i { animation: ondas-sonido .9s ease-in-out infinite; }
+.intro__aviso .intro__ondas i:nth-child(2) { animation-delay: .15s; }
+.intro__aviso .intro__ondas i:nth-child(3) { animation-delay: .3s; }
+@keyframes puerta-entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes puerta-pulso { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.6); } }
+/* Mientras está la puerta, el botón de sonido no hace falta */
+.intro:not(.intro--en-marcha) .intro__sonido { display: none; }
+.intro__saltar { z-index: 7; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .intro__puerta { --ancho-logo: 78vw; } }

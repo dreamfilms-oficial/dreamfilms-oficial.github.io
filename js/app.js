@@ -951,7 +951,12 @@
       <div class="intro__vineta" aria-hidden="true"></div>
       <div class="intro__grano"></div>
       <button type="button" class="intro__sonido" aria-pressed="false"><span class="intro__ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="intro__sonido-txt">Activar sonido</span></button>
-      <button type="button" class="intro__saltar">Saltar intro</button>`;
+      <button type="button" class="intro__saltar">Saltar intro</button>
+      <div class="intro__puerta">
+        <img class="intro__puerta-logo" src="${esc(C.logo)}" alt="Dream Films" width="881" height="394">
+        <button type="button" class="intro__entrar"><span>Entrar</span></button>
+        <p class="intro__aviso"><span class="intro__ondas" aria-hidden="true"><i></i><i></i><i></i></span>Mejor con sonido</p>
+      </div>`;
     document.body.appendChild(el);
     document.body.classList.add("bloqueado");
     const animPortada = $$(".portada *").flatMap((n) => n.getAnimations());
@@ -959,112 +964,140 @@
 
     const logo = $(".intro__logo", el);
     const escena = $(".intro__escena", el);
-    // Sonido: intenta sonar solo; si el navegador lo bloquea, se activa con el botón o al tocar
-    const audio = sonidoIntro();
-    const inicioIntro = performance.now();
-    const botonSonido = $(".intro__sonido", el);
-    const textoSonido = $(".intro__sonido-txt", el);
-    let silencio = false;
-    const marcarSonando = () => { el.classList.add("intro--sonando"); botonSonido.setAttribute("aria-pressed", "true"); textoSonido.textContent = "Silenciar"; };
-    if (!audio) botonSonido.hidden = true;
-    else {
-      audio.empezar(0).then((ok) => { if (ok) marcarSonando(); });
-      const activar = (e) => {
-        if (e && e.target.closest(".intro__saltar")) return;
-        if (audio.estado() === "running" && el.classList.contains("intro--sonando")) {
-          if (e && e.target.closest(".intro__sonido")) { silencio = !silencio; audio.silenciar(silencio); textoSonido.textContent = silencio ? "Activar sonido" : "Silenciar"; botonSonido.setAttribute("aria-pressed", String(!silencio)); }
-          return;
-        }
-        audio.empezar((performance.now() - inicioIntro) / 1000).then((ok) => { if (ok) marcarSonando(); });
-      };
-      el.addEventListener("pointerdown", activar);
-    }
-    const brillo = $(".intro__brillo", el);
-    const anims = [];
-    const anima = (nodo, frames, opciones) => { const a = nodo.animate(frames, { fill: "both", ...opciones }); anims.push(a); return a; };
-
-    // 1 · Aparece el logo y lo recorre un brillo
-    anima(logo, [{ opacity: 0, transform: "scale(.88)" }, { opacity: 1, transform: "scale(1)" }],
-      { duration: 1300, easing: "cubic-bezier(.16,1,.3,1)" });
-    anima(brillo, [{ backgroundPosition: "160% 0" }, { backgroundPosition: "-60% 0" }],
-      { duration: 1100, delay: 700, easing: "cubic-bezier(.4,0,.2,1)" });
-    // Haces de luz detrás del logo (girando muy despacio)
-    const haces = $(".intro__haces", el);
-    anima(haces, [{ opacity: 0, transform: "rotate(-8deg) scale(.9)" }, { opacity: 1, transform: "rotate(4deg) scale(1)", offset: .6 }, { opacity: 0, transform: "rotate(10deg) scale(1.6)" }],
-      { duration: 3300, delay: 200, easing: "cubic-bezier(.4,0,.2,1)" });
-    // Aberración cromática (lente) que crece al acelerar hacia el logo
-    $$(".intro__ab", el).forEach((ab, k) => {
-      const d = k === 0 ? 1 : -1;
-      anima(ab, [{ opacity: 0, transform: "translate(0,0)" }, { opacity: 0, transform: "translate(0,0)", offset: .35 },
-                 { opacity: .75, transform: `translate(${d * 3}px, ${-d * 1}px)` }],
-        { duration: 1700, delay: 1700, easing: "cubic-bezier(.7,0,.84,0)" });
-    });
-    // Destello al atravesar el logo
-    anima($(".intro__destello", el), [{ opacity: 0, transform: "scale(.6)" }, { opacity: .85, transform: "scale(1)", offset: .35 }, { opacity: 0, transform: "scale(1.3)" }],
-      { duration: 650, delay: 3050, easing: "ease-out" });
-    // 2 · Viajamos hacia dentro del lazo izquierdo del infinito
-    anima(logo, [{ transform: "scale(1)", opacity: 1 },
-                 { transform: "scale(2.4)", opacity: 1, offset: .5 },
-                 { transform: "scale(26)", opacity: 1, offset: .92 },
-                 { transform: "scale(30)", opacity: 0 }],
-      { duration: 1700, delay: 1700, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
-    // 3 · Al otro lado: tu foto y tu nombre
-    anima(escena, [{ opacity: 0, transform: "scale(1.3)" }, { opacity: 1, transform: "scale(1)" }],
-      { duration: 1400, delay: 3150, easing: "cubic-bezier(.16,1,.3,1)" });
-    // El nombre entra letra a letra: de desenfocado a nítido
-    $$(".intro__letra", el).forEach((l, i) => anima(l,
-      [{ opacity: 0, transform: "translateY(.35em)", filter: "blur(10px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
-      { duration: 800, delay: 3450 + i * 38, easing: "cubic-bezier(.16,1,.3,1)" }));
-    anima($(".intro__linea", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 700, delay: 4150, easing: "cubic-bezier(.16,1,.3,1)" });
-    // «FILMMAKER» se descifra como un código de cámara
-    const rol = $(".intro__rol", el);
-    const palabraRol = rol.textContent;
-    const signos = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/:";
-    anima(rol, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 4200, easing: "ease-out" });
-    const inicioRol = setTimeout(() => {
-      let paso = 0;
-      const total = 16;
-      const cifra = setInterval(() => {
-        paso++;
-        rol.textContent = Array.from(palabraRol).map((c, i) => (i < (paso / total) * palabraRol.length ? c : signos[Math.floor(Math.random() * signos.length)])).join("");
-        if (paso >= total) { clearInterval(cifra); rol.textContent = palabraRol; }
-      }, 45);
-      temporizadores.push(cifra);
-    }, 4200);
-    const temporizadores = [inicioRol];
-    const lugar = $(".intro__lugar", el);
-    anima(lugar, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 4950, easing: "cubic-bezier(.16,1,.3,1)" });
-    temporizadores.push(setTimeout(() => descifrar(lugar, 650), 4950));
-    // 4 · Nos adentramos en la foto y entramos en la web
-    anima(escena, [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(2.2)", opacity: 0 }],
-      { duration: 1100, delay: 6400, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
-    const final = anima(el, [{ backgroundColor: "rgba(10,9,9,1)" }, { backgroundColor: "rgba(10,9,9,0)" }],
-      { duration: 700, delay: 7000, easing: "ease-out" });
-
-    let cerrado = false;
-    const terminar = (rapido) => {
-      if (cerrado) return;
-      cerrado = true;
-      document.removeEventListener("keydown", teclas);
-      temporizadores.forEach((t) => { clearTimeout(t); clearInterval(t); });
-      if (audio) audio.cerrar(rapido);
-      const quitar = () => {
+    // Puerta: la intro (con sonido) empieza al pulsar «Entrar», así el navegador deja sonar el audio
+    const puerta = $(".intro__puerta", el);
+    let arrancado = false;
+    const saltarPuerta = () => {
+      if (arrancado) return;
+      arrancado = true;
+      document.removeEventListener("keydown", teclasPuerta);
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-out", fill: "both" }).onfinish = () => {
         el.remove();
         if ($("#ventanaProyecto").hidden) document.body.classList.remove("bloqueado");
-        // La portada se abre justo al terminar la intro, sin cortes
         animPortada.forEach((a) => { a.currentTime = 0; a.play(); });
       };
-      if (rapido) {
-        anims.forEach((a) => a.pause());
-        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-out", fill: "both" }).onfinish = quitar;
-      } else quitar();
     };
-    const teclas = (e) => { if (e.key === "Escape" || e.key === "Enter") terminar(true); };
-    document.addEventListener("keydown", teclas);
-    $(".intro__saltar", el).addEventListener("click", () => terminar(true));
-    final.onfinish = () => terminar(false);
-    // Respaldo: si el navegador retrasa el evento (pestaña en segundo plano), cerramos igual
-    temporizadores.push(setTimeout(() => terminar(false), 7900));
+    const teclasPuerta = (e) => { if (e.key === "Escape") saltarPuerta(); };
+    document.addEventListener("keydown", teclasPuerta);
+    $(".intro__saltar", el).addEventListener("click", saltarPuerta);
+    $(".intro__entrar", el).addEventListener("click", () => {
+      if (arrancado) return;
+      arrancado = true;
+      document.removeEventListener("keydown", teclasPuerta);
+      el.classList.add("intro--en-marcha");
+      puerta.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, easing: "ease-out", fill: "forwards" }).onfinish = () => puerta.remove();
+      arrancar();
+    });
+    requestAnimationFrame(() => $(".intro__entrar", el).focus({ preventScroll: true }));
+
+    const arrancar = () => {
+      // Sonido: intenta sonar solo; si el navegador lo bloquea, se activa con el botón o al tocar
+      const audio = sonidoIntro();
+      const inicioIntro = performance.now();
+      const botonSonido = $(".intro__sonido", el);
+      const textoSonido = $(".intro__sonido-txt", el);
+      let silencio = false;
+      const marcarSonando = () => { el.classList.add("intro--sonando"); botonSonido.setAttribute("aria-pressed", "true"); textoSonido.textContent = "Silenciar"; };
+      if (!audio) botonSonido.hidden = true;
+      else {
+        audio.empezar(0).then((ok) => { if (ok) marcarSonando(); });
+        const activar = (e) => {
+          if (e && e.target.closest(".intro__saltar")) return;
+          if (audio.estado() === "running" && el.classList.contains("intro--sonando")) {
+            if (e && e.target.closest(".intro__sonido")) { silencio = !silencio; audio.silenciar(silencio); textoSonido.textContent = silencio ? "Activar sonido" : "Silenciar"; botonSonido.setAttribute("aria-pressed", String(!silencio)); }
+            return;
+          }
+          audio.empezar((performance.now() - inicioIntro) / 1000).then((ok) => { if (ok) marcarSonando(); });
+        };
+        el.addEventListener("pointerdown", activar);
+      }
+      const brillo = $(".intro__brillo", el);
+      const anims = [];
+      const anima = (nodo, frames, opciones) => { const a = nodo.animate(frames, { fill: "both", ...opciones }); anims.push(a); return a; };
+
+      // 1 · Aparece el logo y lo recorre un brillo
+      anima(logo, [{ opacity: 0, transform: "scale(.88)" }, { opacity: 1, transform: "scale(1)" }],
+        { duration: 1300, easing: "cubic-bezier(.16,1,.3,1)" });
+      anima(brillo, [{ backgroundPosition: "160% 0" }, { backgroundPosition: "-60% 0" }],
+        { duration: 1100, delay: 700, easing: "cubic-bezier(.4,0,.2,1)" });
+      // Haces de luz detrás del logo (girando muy despacio)
+      const haces = $(".intro__haces", el);
+      anima(haces, [{ opacity: 0, transform: "rotate(-8deg) scale(.9)" }, { opacity: 1, transform: "rotate(4deg) scale(1)", offset: .6 }, { opacity: 0, transform: "rotate(10deg) scale(1.6)" }],
+        { duration: 3300, delay: 200, easing: "cubic-bezier(.4,0,.2,1)" });
+      // Aberración cromática (lente) que crece al acelerar hacia el logo
+      $$(".intro__ab", el).forEach((ab, k) => {
+        const d = k === 0 ? 1 : -1;
+        anima(ab, [{ opacity: 0, transform: "translate(0,0)" }, { opacity: 0, transform: "translate(0,0)", offset: .35 },
+                   { opacity: .75, transform: `translate(${d * 3}px, ${-d * 1}px)` }],
+          { duration: 1700, delay: 1700, easing: "cubic-bezier(.7,0,.84,0)" });
+      });
+      // Destello al atravesar el logo
+      anima($(".intro__destello", el), [{ opacity: 0, transform: "scale(.6)" }, { opacity: .85, transform: "scale(1)", offset: .35 }, { opacity: 0, transform: "scale(1.3)" }],
+        { duration: 650, delay: 3050, easing: "ease-out" });
+      // 2 · Viajamos hacia dentro del lazo izquierdo del infinito
+      anima(logo, [{ transform: "scale(1)", opacity: 1 },
+                   { transform: "scale(2.4)", opacity: 1, offset: .5 },
+                   { transform: "scale(26)", opacity: 1, offset: .92 },
+                   { transform: "scale(30)", opacity: 0 }],
+        { duration: 1700, delay: 1700, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
+      // 3 · Al otro lado: tu foto y tu nombre
+      anima(escena, [{ opacity: 0, transform: "scale(1.3)" }, { opacity: 1, transform: "scale(1)" }],
+        { duration: 1400, delay: 3150, easing: "cubic-bezier(.16,1,.3,1)" });
+      // El nombre entra letra a letra: de desenfocado a nítido
+      $$(".intro__letra", el).forEach((l, i) => anima(l,
+        [{ opacity: 0, transform: "translateY(.35em)", filter: "blur(10px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
+        { duration: 800, delay: 3450 + i * 38, easing: "cubic-bezier(.16,1,.3,1)" }));
+      anima($(".intro__linea", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 700, delay: 4150, easing: "cubic-bezier(.16,1,.3,1)" });
+      // «FILMMAKER» se descifra como un código de cámara
+      const rol = $(".intro__rol", el);
+      const palabraRol = rol.textContent;
+      const signos = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/:";
+      anima(rol, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 4200, easing: "ease-out" });
+      const inicioRol = setTimeout(() => {
+        let paso = 0;
+        const total = 16;
+        const cifra = setInterval(() => {
+          paso++;
+          rol.textContent = Array.from(palabraRol).map((c, i) => (i < (paso / total) * palabraRol.length ? c : signos[Math.floor(Math.random() * signos.length)])).join("");
+          if (paso >= total) { clearInterval(cifra); rol.textContent = palabraRol; }
+        }, 45);
+        temporizadores.push(cifra);
+      }, 4200);
+      const temporizadores = [inicioRol];
+      const lugar = $(".intro__lugar", el);
+      anima(lugar, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 4950, easing: "cubic-bezier(.16,1,.3,1)" });
+      temporizadores.push(setTimeout(() => descifrar(lugar, 650), 4950));
+      // 4 · Nos adentramos en la foto y entramos en la web
+      anima(escena, [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(2.2)", opacity: 0 }],
+        { duration: 1100, delay: 6400, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
+      const final = anima(el, [{ backgroundColor: "rgba(10,9,9,1)" }, { backgroundColor: "rgba(10,9,9,0)" }],
+        { duration: 700, delay: 7000, easing: "ease-out" });
+
+      let cerrado = false;
+      const terminar = (rapido) => {
+        if (cerrado) return;
+        cerrado = true;
+        document.removeEventListener("keydown", teclas);
+        temporizadores.forEach((t) => { clearTimeout(t); clearInterval(t); });
+        if (audio) audio.cerrar(rapido);
+        const quitar = () => {
+          el.remove();
+          if ($("#ventanaProyecto").hidden) document.body.classList.remove("bloqueado");
+          // La portada se abre justo al terminar la intro, sin cortes
+          animPortada.forEach((a) => { a.currentTime = 0; a.play(); });
+        };
+        if (rapido) {
+          anims.forEach((a) => a.pause());
+          el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-out", fill: "both" }).onfinish = quitar;
+        } else quitar();
+      };
+      const teclas = (e) => { if (e.key === "Escape" || e.key === "Enter") terminar(true); };
+      document.addEventListener("keydown", teclas);
+      $(".intro__saltar", el).addEventListener("click", () => terminar(true));
+      final.onfinish = () => terminar(false);
+      // Respaldo: si el navegador retrasa el evento (pestaña en segundo plano), cerramos igual
+      temporizadores.push(setTimeout(() => terminar(false), 7900));
+    };
   }
 
   /* ---------- Arranque --------------------------------------------- */
