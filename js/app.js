@@ -875,6 +875,8 @@
       <button type="button" class="intro__saltar">Saltar intro</button>`;
     document.body.appendChild(el);
     document.body.classList.add("bloqueado");
+    const animPortada = $$(".portada *").flatMap((n) => n.getAnimations());
+    animPortada.forEach((a) => { a.pause(); a.currentTime = 0; });
 
     const logo = $(".intro__logo", el);
     const escena = $(".intro__escena", el);
@@ -949,8 +951,10 @@
       const quitar = () => {
         el.remove();
         if ($("#ventanaProyecto").hidden) document.body.classList.remove("bloqueado");
-        // La portada empieza sus animaciones al entrar
-        $$(".portada *").forEach((n) => n.getAnimations().forEach((a) => { a.cancel(); a.play(); }));
+        // Apertura en stop motion, encadenada sin cortes con la intro
+        document.body.classList.add("stop-motion");
+        $$(".portada *").flatMap((n) => n.getAnimations()).forEach((a) => { a.currentTime = 0; a.play(); });
+        setTimeout(() => document.body.classList.remove("stop-motion"), 3200);
       };
       if (rapido) {
         anims.forEach((a) => a.pause());
@@ -961,6 +965,8 @@
     document.addEventListener("keydown", teclas);
     $(".intro__saltar", el).addEventListener("click", () => terminar(true));
     final.onfinish = () => terminar(false);
+    // Respaldo: si el navegador retrasa el evento (pestaña en segundo plano), cerramos igual
+    temporizadores.push(setTimeout(() => terminar(false), 7900));
   }
 
   /* ---------- Arranque --------------------------------------------- */

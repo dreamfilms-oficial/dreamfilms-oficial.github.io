@@ -1202,3 +1202,16 @@ body.bloqueado .tc { opacity: 0; }
 }
 
 .intro__lugar { font-style: normal; text-transform: uppercase; letter-spacing: .28em; font-size: clamp(24px, 2.8vw, 40px); }
+
+/* ---------- Apertura stop motion tras la intro --------------------- */
+body.stop-motion .banda { animation-timing-function: steps(9, end) !important; }
+body.stop-motion .portada__fondo { animation: fotogramas .9s steps(6, end) both; }
+body.stop-motion .portada__titulo .letra { animation-timing-function: steps(5, end) !important; }
+@keyframes fotogramas {
+  0% { opacity: 0; transform: scale(1.04) translate(-.6%, .4%); }
+  20% { opacity: .55; transform: scale(1.03) translate(.5%, -.3%); }
+  40% { opacity: .35; transform: scale(1.02) translate(-.3%, .2%); }
+  60% { opacity: .85; transform: scale(1.01) translate(.2%, 0); }
+  80% { opacity: .7; }
+  100% { opacity: 1; transform: none; }
+}
