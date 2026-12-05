@@ -31,6 +31,21 @@ window.CONTENIDO = {
   // Cuando tengas un showreel propio, pon aquí su enlace.
   showreel: "",
 
+  /* --- Portada y selección ------------------------------------------- */
+  // Fotos de la portada (en ordenador) que se funden una tras otra. "carpeta/archivo".
+  portadaSecuencia: ["_web/portada.jpg", "la-celestina/01.jpg", "esad/03.jpg", "esad/05.jpg"],
+  // «Selección»: lo mejor, justo debajo de la portada. "carpeta/archivo".
+  seleccion: [
+    "retrato-bicolor/01.jpg",
+    "personajes/05.jpg",
+    "bodas/04.jpg",
+    "la-celestina/00.jpg",
+    "circo-y-danza/01.jpg",
+    "parejas/01.jpg",
+    "asfixia/01.jpg",
+    "bisuteria/01.jpg"
+  ],
+
   /* --- Sobre mí ------------------------------------------------------ */
   // Un párrafo por línea entre comillas, separados por comas.
   // El primero sale más grande, como titular.

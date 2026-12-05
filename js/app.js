@@ -81,6 +81,10 @@
     return `<img src="${esc(media)}" srcset="${esc(srcset)}" sizes="${sizes}" width="${foto.w}" height="${foto.h}"` +
       ` alt="${esc(alt)}"${perezosa ? ' loading="lazy"' : ""} decoding="async"${clase ? ` class="${clase}"` : ""}>`;
   }
+  function fotoRuta(ruta) {
+    const [c, a] = String(ruta || "").split("/");
+    return fotosDe(c).find((f) => f.archivo === a) || null;
+  }
   function fotoWeb(nombre) {
     return fotosDe("_web").find((f) => slug(f.archivo.replace(/\.[^.]+$/, "")) === nombre) || null;
   }
@@ -159,7 +163,21 @@
   function pintarPortada() {
     const fondo = $("#portadaFondo");
     const poster = fotoWeb("portada");
-    if (poster) fondo.innerHTML = imagen(poster, { perezosa: false, alt: "" });
+    const secuencia = (C.portadaSecuencia || []).map(fotoRuta).filter(Boolean);
+    if (secuencia.length > 1) {
+      fondo.innerHTML = `<div class="secuencia" aria-hidden="true">${secuencia.map((f, i) =>
+        `<div class="secuencia__diapo${i === 0 ? " activa" : ""}">${imagen(f, { perezosa: i > 0, alt: "" })}</div>`).join("")}</div>`;
+      if (!movimientoReducido) {
+        const diapos = $$(".secuencia__diapo", fondo);
+        let n = 0;
+        setInterval(() => {
+          if (document.hidden) return;
+          diapos[n].classList.remove("activa");
+          n = (n + 1) % diapos.length;
+          diapos[n].classList.add("activa");
+        }, 6500);
+      }
+    } else if (poster) fondo.innerHTML = imagen(poster, { perezosa: false, alt: "" });
     // Collage solo para móvil en vertical (fotos de fotos/_portada-movil/)
     const collage = fotosDe("_portada-movil");
     if (collage.length) {
@@ -237,6 +255,47 @@
     return { estilo: ` style="aspect-ratio:${w} / ${h}"`, clase: h > w ? " tarjeta--vertical" : " tarjeta--horizontal" };
   }
 
+  /* ---------- Selección: lo mejor, justo debajo de la portada ------- */
+  function pintarSeleccion() {
+    const el = $("#seleccion");
+    const lista = (C.seleccion || []).map((r) => {
+      const f = fotoRuta(r);
+      if (!f) return null;
+      const carpeta = String(r).split("/")[0];
+      const p = proyectos.find((x) => x.carpeta === carpeta);
+      return { foto: f, proyecto: p, alt: p ? p.titulo : "" };
+    }).filter(Boolean);
+    if (!lista.length || !el) return;
+    el.innerHTML = `
+      <header class="seleccion__cabecera">
+        <div>
+          <p class="etiqueta revelar">Lo mejor</p>
+          <h2 class="bloque__titulo revelar" id="tituloSeleccion">Selección</h2>
+        </div>
+        <div class="seleccion__flechas">
+          <button type="button" class="seleccion__flecha" data-sel="-1" aria-label="Fotos anteriores">←</button>
+          <button type="button" class="seleccion__flecha" data-sel="1" aria-label="Fotos siguientes">→</button>
+        </div>
+      </header>
+      <div class="seleccion__pista" tabindex="0" aria-label="Selección de fotografías">
+        ${lista.map((x, i) => `
+          <figure class="seleccion__item" style="--i:${i}; aspect-ratio:${x.foto.w} / ${x.foto.h}">
+            <button type="button" data-cursor="Ver" data-sel-foto="${i}" aria-label="Ampliar: ${esc(x.alt)}">
+              ${imagen(x.foto, { sizes: "(max-width: 760px) 80vw, 45vw", alt: esc(x.alt) })}
+            </button>
+            <figcaption>${x.proyecto ? `<a href="#proyecto/${x.proyecto.id}">${esc(x.proyecto.titulo)} →</a>` : ""}</figcaption>
+          </figure>`).join("")}
+      </div>`;
+    el.hidden = false;
+    const pista = $(".seleccion__pista", el);
+    $$("[data-sel]", el).forEach((b) => b.addEventListener("click", () => {
+      pista.scrollBy({ left: Number(b.dataset.sel) * pista.clientWidth * 0.8, behavior: movimientoReducido ? "auto" : "smooth" });
+    }));
+    $$("[data-sel-foto]", el).forEach((b) => b.addEventListener("click", () => {
+      abrirVisor(lista.map((x) => ({ foto: x.foto, alt: x.alt })), Number(b.dataset.selFoto), b);
+    }));
+  }
+
   function pintarProyectos() {
     const lista = $("#listaSecciones");
     const filtros = $("#filtros");
@@ -269,7 +328,7 @@
         <div class="rejilla${s.tipo === "videos" ? " rejilla--videos" : ""}">
           ${s.lista.map((p, k) => { const f = s.tipo === "videos" ? { estilo: "", clase: "" } : formaTarjeta(p); return `
             <article class="tarjeta${f.clase}${p.portadilla ? " tarjeta--revista" : ""}">
-              <a class="tarjeta__enlace" href="#proyecto/${p.id}">
+              <a class="tarjeta__enlace" href="#proyecto/${p.id}" data-cursor="${s.tipo === "videos" ? "Play" : "Ver"}">
                 <div class="tarjeta__imagen"${f.estilo}>
                   ${portadaTarjeta(p, k)}
                   <span class="tarjeta__ver">Ver proyecto</span>
@@ -324,15 +383,22 @@
     const sizes = columnas === 1 ? "100vw" : columnas === 3 ? "(min-width: 1100px) 33vw, (min-width: 560px) 50vw, 100vw" : "(min-width: 560px) 50vw, 100vw";
     return `
       <article class="ficha">
+        ${p.portada ? `<button type="button" class="ficha__portada" data-cursor="Ver" data-foto="${Math.max(0, p.fotos.indexOf(p.portada))}" aria-label="Ampliar la foto principal">
+          ${imagen(p.portada, { sizes: "100vw", alt: p.titulo || "", perezosa: false })}</button>` : ""}
         <p class="etiqueta ficha__seccion">${esc(p.seccion.titulo || "")} · ${dos(p.n)}</p>
         <h2 class="ficha__titulo" id="proyectoTitulo">${lleno(p.titulo) ? esc(p.titulo) : pendiente("título")}</h2>
         <dl class="ficha__datos">${dato("Cliente", p.cliente, true)}${dato("Año", p.año, true)}${dato("Papel", p.papel)}</dl>
         ${lleno(p.descripcion) ? `<p class="ficha__descripcion">${esc(p.descripcion)}</p>` : ""}
         ${p.videos.length ? `<div class="ficha__videos">${p.videos.map((v, k) => htmlVideo(v, p.portada, p, k)).join("")}</div>` : ""}
         ${p.fotos.length ? `<div class="galeria galeria--${columnas}">${p.fotos.map((f, k) =>
-          `<button type="button" data-foto="${k}" aria-label="Ampliar foto ${k + 1} de ${p.fotos.length}">${imagen(f, { sizes, alt: `${p.titulo || ""} — foto ${k + 1}` })}</button>`).join("")}</div>` : ""}
+          `<button type="button" data-cursor="Ver" data-foto="${k}" aria-label="Ampliar foto ${k + 1} de ${p.fotos.length}">${imagen(f, { sizes, alt: `${p.titulo || ""} — foto ${k + 1}` })}</button>`).join("")}</div>` : ""}
         ${!p.fotos.length && !p.videos.length ? pendiente("fotos o vídeo del proyecto", "p") : ""}
         ${proyectos.length > 1 ? `
+        <a class="ficha__siguiente" href="#proyecto/${sig.id}" data-cursor="Siguiente">
+          <span class="etiqueta">Siguiente proyecto</span>
+          ${sig.portada ? `<span class="ficha__siguiente-foto">${imagen(sig.portada, { sizes: "(max-width: 760px) 100vw, 70vw", alt: "" })}</span>` : ""}
+          <span class="ficha__siguiente-titulo">${esc(sig.titulo || "Proyecto")} →</span>
+        </a>
         <nav class="ficha__navegacion" aria-label="Otros proyectos">
           <a href="#proyecto/${ant.id}"><small>← Anterior</small><span>${esc(ant.titulo || "Proyecto")}</span></a>
           <a href="#proyecto/${sig.id}"><small>Siguiente →</small><span>${esc(sig.titulo || "Proyecto")}</span></a>
@@ -375,7 +441,7 @@
       if (img.complete) img.classList.add("cargada");
       else img.addEventListener("load", () => img.classList.add("cargada"));
     });
-    $$(".galeria button", contenido).forEach((b) => b.addEventListener("click", () => {
+    $$(".galeria button, .ficha__portada", contenido).forEach((b) => b.addEventListener("click", () => {
       abrirVisor(p.fotos.map((f) => ({ foto: f, alt: p.titulo })), Number(b.dataset.foto), b);
     }));
     panel.scrollTop = 0;
@@ -523,6 +589,31 @@
     el.hidden = false;
   }
 
+  /* ---------- Cursor de cineasta: círculo rojo «Ver» ----------------- */
+  function cursorVer() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || movimientoReducido) return;
+    const c = document.createElement("div");
+    c.className = "cursor";
+    c.setAttribute("aria-hidden", "true");
+    c.innerHTML = "<span></span>";
+    document.body.appendChild(c);
+    const txt = c.firstChild;
+    let x = 0, y = 0, cx = 0, cy = 0, pintando = false;
+    const bucle = () => {
+      cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
+      c.style.transform = `translate(${cx}px, ${cy}px)`;
+      if (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) requestAnimationFrame(bucle); else pintando = false;
+    };
+    document.addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY;
+      const t = e.target.closest("[data-cursor]");
+      c.classList.toggle("cursor--activo", !!t);
+      if (t) txt.textContent = t.dataset.cursor;
+      if (!pintando) { pintando = true; requestAnimationFrame(bucle); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => c.classList.remove("cursor--activo"));
+  }
+
   /* ---------- Animación al pulsar ---------------------------------- */
   function ondasAlPulsar() {
     if (movimientoReducido) return;
@@ -593,7 +684,7 @@
     const io = new IntersectionObserver((entradas) => {
       entradas.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    $$(".revelar, .tarjeta").forEach((el) => io.observe(el));
+    $$(".revelar, .tarjeta, .seleccion__item").forEach((el) => io.observe(el));
 
     const cabecera = $("#cabecera");
     const alHacerScroll = () => cabecera.classList.toggle("cabecera--solida", window.scrollY > window.innerHeight * 0.6);
@@ -641,6 +732,8 @@
   pintarTextos();
   pintarPortada();
   pintarProyectos();
+  pintarSeleccion();
+  cursorVer();
   pintarProximamente();
   ondasAlPulsar();
   pintarSobreMi();

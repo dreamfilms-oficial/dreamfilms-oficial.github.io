@@ -915,3 +915,128 @@ a, button, .tarjeta__enlace, .video { -webkit-tap-highlight-color: transparent; 
 @media (max-width: 600px) { .visor__escena { padding: 64px 0 52px; } }
 /* sin acercamiento al pasar el ratón por la galería */
 .galeria button:hover img { transform: none; }
+
+/* =====================================================================
+   v4 · Rediseño (guía diseno-web-profesional)
+   ===================================================================== */
+
+/* ---------- Detalles de acabado ------------------------------------ */
+html { -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, .ficha__titulo, .cartel__titulo, .revista__titulo { text-wrap: balance; }
+p, figcaption, dd { text-wrap: pretty; }
+.galeria img, .seleccion__item img, .ficha__portada img, .ficha__siguiente-foto img {
+  outline: 1px solid rgba(236, 232, 225, .08); outline-offset: -1px;
+}
+.cartel__tc, .tarjeta__num, .seccion__numero, .menu__num { font-variant-numeric: tabular-nums; }
+a, button { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
+
+/* ---------- Portada: secuencia de fotos que se funden -------------- */
+.secuencia { position: absolute; inset: 0; }
+.secuencia__diapo {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 2.4s cubic-bezier(.4, 0, .2, 1);
+}
+.secuencia__diapo.activa { opacity: 1; }
+.secuencia__diapo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06); animation: none; transition: transform 9s linear;
+}
+.secuencia__diapo.activa img { transform: scale(1); }
+@media (max-aspect-ratio: 1/1) {
+  .portada__fondo:has(.collage) > .secuencia { display: none; }
+}
+
+/* ---------- Selección ---------------------------------------------- */
+.seleccion { padding-bottom: clamp(40px, 8vh, 90px); max-width: none; padding-right: 0; }
+.seleccion__cabecera {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  max-width: calc(var(--ancho) - 2 * var(--margen)); margin-bottom: clamp(24px, 4vh, 40px);
+  padding-right: var(--margen);
+}
+.seleccion__flechas { display: flex; gap: 10px; }
+.seleccion__flecha {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--linea);
+  font-size: 18px; color: var(--texto);
+  transition: background-color .25s, border-color .25s, transform .2s ease-out;
+}
+@media (hover: hover) { .seleccion__flecha:hover { background: var(--acento); border-color: var(--acento); } }
+.seleccion__flecha:active { transform: scale(.95); }
+.seleccion__pista {
+  display: flex; gap: clamp(10px, 1.4vw, 20px); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: var(--margen);
+  padding: 4px var(--margen) 18px 0; scrollbar-width: none;
+}
+.seleccion__pista::-webkit-scrollbar { display: none; }
+.seleccion__item {
+  flex: none; margin: 0; height: clamp(320px, 62vh, 640px); scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 12px;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .9s var(--suave), transform .9s var(--suave);
+  transition-delay: calc(var(--i) * 70ms);
+}
+.seleccion.visible .seleccion__item, .seleccion__item.visible { opacity: 1; transform: none; }
+.seleccion__item > button { display: block; flex: 1; min-height: 0; overflow: hidden; background: var(--fondo-2); }
+.seleccion__item img { width: 100%; height: 100%; object-fit: cover; transition: filter .5s; }
+@media (hover: hover) {
+  .seleccion__item > button:hover img { filter: brightness(1.08); }
+  .seleccion__item figcaption a:hover { color: var(--acento); }
+}
+.seleccion__item figcaption { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); }
+.seleccion__item figcaption a { transition: color .2s; }
+@media (max-width: 760px) {
+  .seleccion__item { height: 52vh; }
+  .seleccion__flechas { display: none; }
+}
+
+/* ---------- Ficha estilo reportaje --------------------------------- */
+.ficha__portada {
+  display: block; width: 100%; margin: 0 0 clamp(36px, 6vh, 64px); background: #050505;
+  padding: 0; overflow: hidden;
+}
+.ficha__portada img {
+  display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: 82vh;
+  object-fit: contain; animation: entrar-ficha 1s cubic-bezier(.25, .46, .45, .94) both;
+}
+@keyframes entrar-ficha { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } }
+.ficha__siguiente {
+  display: block; margin-top: clamp(70px, 12vh, 130px); padding-top: 28px; border-top: 1px solid var(--linea);
+}
+.ficha__siguiente .etiqueta { display: block; }
+.ficha__siguiente-foto {
+  display: block; margin: 18px 0 20px; background: #050505; overflow: hidden;
+  height: clamp(240px, 52vh, 560px);
+}
+.ficha__siguiente-foto img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  transition: transform 1.2s var(--suave), filter .5s;
+}
+.ficha__siguiente-titulo {
+  display: block; font-family: var(--serif); text-transform: uppercase;
+  font-size: clamp(40px, 7vw, 110px); line-height: .95; transition: color .3s;
+}
+@media (hover: hover) {
+  .ficha__siguiente:hover .ficha__siguiente-titulo { color: var(--acento); }
+  .ficha__siguiente:hover .ficha__siguiente-foto img { transform: scale(1.02); }
+}
+
+/* ---------- Cursor «Ver» (solo ratón) ------------------------------ */
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none;
+  width: 0; height: 0;
+}
+.cursor span {
+  position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--acento); color: #fff;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+  transform: scale(0); opacity: 0;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s;
+}
+.cursor--activo span { transform: scale(1); opacity: .95; }
+@media (hover: hover) and (pointer: fine) {
+  [data-cursor], [data-cursor] * { cursor: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .secuencia__diapo, .secuencia__diapo img, .seleccion__item { transition: none; }
+  .seleccion__item { opacity: 1; transform: none; }
+}

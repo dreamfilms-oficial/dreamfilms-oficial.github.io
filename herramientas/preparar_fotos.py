@@ -38,7 +38,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN = RAIZ / "fotos"
 DESTINO = RAIZ / "img"
 MANIFIESTO = RAIZ / "fotos.js"
-TAMANOS = (800, 1600, 2400)   # lado mayor en píxeles
+TAMANOS = (800, 1600, 2400, 3200)   # lado mayor en píxeles (3200 = pantallas Retina en el visor)
 CALIDAD = 90                  # WebP: 90 es prácticamente indistinguible del original
 EXTENSIONES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"} | ({".heic", ".heif"} if HEIC else set())
 
