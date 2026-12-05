@@ -782,6 +782,137 @@
     tira.classList.add("tira--bucle");
   }
 
+
+  /* ---------- Sonido de la intro (sintetizado, sin archivos) -------- */
+  // Golpe grave al aparecer el logo, brillo, subida de tensión al acercarnos,
+  // impacto al atravesarlo, acorde bajo el nombre, tics al descifrar y salida.
+  function sonidoIntro() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    let ctx;
+    try { ctx = new Ctx(); } catch (_) { return null; }
+    const master = ctx.createGain();
+    master.gain.value = 0.9;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 4;
+    master.connect(comp).connect(ctx.destination);
+    // Reverberación de sala grande generada al vuelo
+    const sala = ctx.createConvolver();
+    const largo = Math.floor(ctx.sampleRate * 3.2);
+    const ir = ctx.createBuffer(2, largo, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = ir.getChannelData(c);
+      for (let i = 0; i < largo; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / largo, 2.6);
+    }
+    sala.buffer = ir;
+    const humedo = ctx.createGain(); humedo.gain.value = 0.35;
+    sala.connect(humedo).connect(master);
+    const ruidoBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const rd = ruidoBuf.getChannelData(0);
+    for (let i = 0; i < rd.length; i++) rd[i] = Math.random() * 2 - 1;
+
+    const salida = (nodo, rev = 0.5) => { nodo.connect(master); const r = ctx.createGain(); r.gain.value = rev; nodo.connect(r).connect(sala); };
+    const env = (g, t, ataque, pico, caida) => {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(pico, t + ataque);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + ataque + caida);
+    };
+    const ruido = (t, dur) => { const n = ctx.createBufferSource(); n.buffer = ruidoBuf; n.loop = true; n.start(t); n.stop(t + dur); return n; };
+    const tono = (t, dur, tipo, f0, f1) => {
+      const o = ctx.createOscillator(); o.type = tipo;
+      o.frequency.setValueAtTime(f0, t);
+      if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      o.start(t); o.stop(t + dur + 0.05); return o;
+    };
+
+    const sonidos = {
+      // Golpe grave y profundo (sub + cuerpo filtrado)
+      golpe(t, fuerza = 1) {
+        const g = ctx.createGain(); env(g, t, 0.01, 0.9 * fuerza, 2.6); salida(g, 0.6);
+        tono(t, 2.6, "sine", 72, 28).connect(g);
+        const gn = ctx.createGain(); env(gn, t, 0.005, 0.5 * fuerza, 0.9);
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(80, t + 0.9);
+        ruido(t, 1).connect(lp).connect(gn); salida(gn, 0.8);
+      },
+      // Brillo metálico que recorre el logo
+      brillo(t) {
+        const g = ctx.createGain(); env(g, t, 0.25, 0.12, 1.2); salida(g, 1);
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 6;
+        bp.frequency.setValueAtTime(2500, t); bp.frequency.exponentialRampToValueAtTime(9000, t + 1.1);
+        ruido(t, 1.5).connect(bp).connect(g);
+        [1318.5, 1975.5].forEach((f) => { const gt = ctx.createGain(); env(gt, t + 0.15, 0.05, 0.03, 1.6); tono(t + 0.15, 1.8, "sine", f).connect(gt); salida(gt, 1); });
+      },
+      // Subida de tensión mientras volamos hacia el logo
+      subida(t, dur) {
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.45, t + dur); g.gain.setValueAtTime(0.0001, t + dur + 0.02); salida(g, 0.4);
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 2;
+        bp.frequency.setValueAtTime(220, t); bp.frequency.exponentialRampToValueAtTime(5200, t + dur);
+        ruido(t, dur + 0.05).connect(bp).connect(g);
+        const gt = ctx.createGain(); gt.gain.setValueAtTime(0.0001, t); gt.gain.exponentialRampToValueAtTime(0.09, t + dur); gt.gain.setValueAtTime(0.0001, t + dur + 0.02);
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1800;
+        [0, 7, -5].forEach((d) => { const o = tono(t, dur, "sawtooth", 55, 220); o.detune.value = d; o.connect(lp); });
+        lp.connect(gt); salida(gt, 0.4);
+      },
+      // Impacto al atravesar el logo
+      impacto(t) {
+        sonidos.golpe(t, 1.15);
+        const g = ctx.createGain(); env(g, t, 0.004, 0.35, 0.5); salida(g, 1);
+        const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1200;
+        ruido(t, 0.6).connect(hp).connect(g);
+      },
+      // Acorde suave y oscuro bajo el nombre (La menor con novena)
+      acorde(t, dur) {
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 1.2); g.gain.setValueAtTime(0.07, t + dur - 1.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); salida(g, 0.9);
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(g);
+        [110, 164.8, 220, 261.6, 493.9].forEach((f, k) => { const o = tono(t, dur, k % 2 ? "triangle" : "sine", f); o.detune.value = (k - 2) * 4; o.connect(lp); });
+      },
+      // Tic de cámara (descifrado de letras)
+      tic(t) {
+        const g = ctx.createGain(); env(g, t, 0.001, 0.05, 0.03); salida(g, 0.2);
+        const hp = ctx.createBiquadFilter(); hp.type = "bandpass"; hp.frequency.value = 3500 + Math.random() * 2500; hp.Q.value = 8;
+        ruido(t, 0.05).connect(hp).connect(g);
+      },
+      // Campana suave para «Córdoba»
+      campana(t) {
+        [[659.3, 0.05], [1318.5, 0.02], [987.8, 0.025]].forEach(([f, v]) => { const g = ctx.createGain(); env(g, t, 0.01, v, 2.4); tono(t, 2.5, "sine", f).connect(g); salida(g, 1); });
+      },
+      // Soplo de salida hacia la web
+      soplo(t) {
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4); salida(g, 0.8);
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.5;
+        bp.frequency.setValueAtTime(600, t); bp.frequency.exponentialRampToValueAtTime(3500, t + 0.8); bp.frequency.exponentialRampToValueAtTime(300, t + 1.4);
+        ruido(t, 1.5).connect(bp).connect(g);
+      }
+    };
+
+    // Guion: segundo exacto de la intro en que suena cada cosa
+    const guion = [[0, (t) => sonidos.golpe(t)], [0.7, (t) => sonidos.brillo(t)], [1.7, (t) => sonidos.subida(t, 1.38)],
+      [3.08, (t) => sonidos.impacto(t)], [3.3, (t) => sonidos.acorde(t, 4.4)], [4.95, (t) => sonidos.campana(t)], [6.4, (t) => sonidos.soplo(t)]];
+    for (let k = 0; k < 16; k++) guion.push([4.2 + k * 0.045, (t) => sonidos.tic(t)]);
+    for (let k = 0; k < 12; k++) guion.push([4.95 + k * 0.05, (t) => sonidos.tic(t)]);
+
+    let empezado = false;
+    return {
+      estado: () => ctx.state,
+      // desde = segundos de intro ya transcurridos (por si el sonido se activa tarde)
+      empezar(desde = 0) {
+        if (empezado) return Promise.resolve(true);
+        return ctx.resume().then(() => {
+          if (ctx.state !== "running" || empezado) return ctx.state === "running";
+          empezado = true;
+          const base = ctx.currentTime + 0.03 - desde;
+          guion.forEach(([seg, f]) => { if (seg >= desde - 0.05) f(base + seg); });
+          return true;
+        }).catch(() => false);
+      },
+      silenciar(si) { master.gain.setTargetAtTime(si ? 0 : 0.9, ctx.currentTime, 0.05); },
+      cerrar(rapido) {
+        master.gain.setTargetAtTime(0, ctx.currentTime, rapido ? 0.12 : 0.6);
+        setTimeout(() => ctx.close().catch(() => {}), rapido ? 900 : 3500);
+      }
+    };
+  }
+
   /* ---------- Intro: entrar a través del logo de Dream Films --------- */
   // Se ve una vez por visita (sesión). Se puede saltar con el botón o con Esc.
   // Para verla de nuevo: añade ?intro a la dirección.
@@ -819,6 +950,7 @@
       <div class="intro__destello" aria-hidden="true"></div>
       <div class="intro__vineta" aria-hidden="true"></div>
       <div class="intro__grano"></div>
+      <button type="button" class="intro__sonido" aria-pressed="false"><span class="intro__ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="intro__sonido-txt">Activar sonido</span></button>
       <button type="button" class="intro__saltar">Saltar intro</button>`;
     document.body.appendChild(el);
     document.body.classList.add("bloqueado");
@@ -827,6 +959,26 @@
 
     const logo = $(".intro__logo", el);
     const escena = $(".intro__escena", el);
+    // Sonido: intenta sonar solo; si el navegador lo bloquea, se activa con el botón o al tocar
+    const audio = sonidoIntro();
+    const inicioIntro = performance.now();
+    const botonSonido = $(".intro__sonido", el);
+    const textoSonido = $(".intro__sonido-txt", el);
+    let silencio = false;
+    const marcarSonando = () => { el.classList.add("intro--sonando"); botonSonido.setAttribute("aria-pressed", "true"); textoSonido.textContent = "Silenciar"; };
+    if (!audio) botonSonido.hidden = true;
+    else {
+      audio.empezar(0).then((ok) => { if (ok) marcarSonando(); });
+      const activar = (e) => {
+        if (e && e.target.closest(".intro__saltar")) return;
+        if (audio.estado() === "running" && el.classList.contains("intro--sonando")) {
+          if (e && e.target.closest(".intro__sonido")) { silencio = !silencio; audio.silenciar(silencio); textoSonido.textContent = silencio ? "Activar sonido" : "Silenciar"; botonSonido.setAttribute("aria-pressed", String(!silencio)); }
+          return;
+        }
+        audio.empezar((performance.now() - inicioIntro) / 1000).then((ok) => { if (ok) marcarSonando(); });
+      };
+      el.addEventListener("pointerdown", activar);
+    }
     const brillo = $(".intro__brillo", el);
     const anims = [];
     const anima = (nodo, frames, opciones) => { const a = nodo.animate(frames, { fill: "both", ...opciones }); anims.push(a); return a; };
@@ -895,6 +1047,7 @@
       cerrado = true;
       document.removeEventListener("keydown", teclas);
       temporizadores.forEach((t) => { clearTimeout(t); clearInterval(t); });
+      if (audio) audio.cerrar(rapido);
       const quitar = () => {
         el.remove();
         if ($("#ventanaProyecto").hidden) document.body.classList.remove("bloqueado");

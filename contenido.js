@@ -136,16 +136,6 @@ window.CONTENIDO = {
       titulo: "Artes escénicas",
       proyectos: [
         {
-          titulo: "La Celestina",
-          cliente: "3.º C · ESAD Córdoba",
-          año: "2026",
-          papel: "Fotografía",
-          descripcion: "Fotografiar sin flash y sin interrumpir: dejar que la luz del montaje cuente la escena.",
-          carpeta: "la-celestina",
-          portada: "00.jpg",
-          videos: []
-        },
-        {
           titulo: "ESAD Córdoba",
           cliente: "Escuela Superior de Arte Dramático de Córdoba",
           año: "2025",
@@ -153,6 +143,16 @@ window.CONTENIDO = {
           descripcion: "Luz de escena, gesto y movimiento: la función vista desde dentro. Los vídeos de la escuela están en la sección «Vídeos».",
           carpeta: "esad",
           portada: "01.jpg",
+          videos: []
+        },
+        {
+          titulo: "La Celestina",
+          cliente: "3.º C · ESAD Córdoba",
+          año: "2026",
+          papel: "Fotografía",
+          descripcion: "Fotografiar sin flash y sin interrumpir: dejar que la luz del montaje cuente la escena.",
+          carpeta: "la-celestina",
+          portada: "00.jpg",
           videos: []
         },
         {
