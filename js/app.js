@@ -727,6 +727,90 @@
     $$("a", menu).forEach((a) => a.addEventListener("click", () => poner(false)));
   }
 
+
+  /* ---------- Intro: entrar a través del logo de Dream Films --------- */
+  // Se ve una vez por visita (sesión). Se puede saltar con el botón o con Esc.
+  // Para verla de nuevo: añade ?intro a la dirección.
+  function intro() {
+    const forzar = /[?&]intro\b/.test(location.search);
+    let vista = false;
+    try { vista = sessionStorage.getItem("introVista") === "1"; } catch (_) {}
+    if (!forzar && (vista || movimientoReducido || location.hash.startsWith("#proyecto/"))) return;
+    if (!lleno(C.logo)) return;
+    try { sessionStorage.setItem("introVista", "1"); } catch (_) {}
+
+    const foto = fotoWeb("sobre-mi");
+    const palabras = String(C.nombre || "").split(" ").filter(Boolean);
+    const el = document.createElement("div");
+    el.className = "intro";
+    el.setAttribute("role", "presentation");
+    el.innerHTML = `
+      <div class="intro__escena">
+        ${foto ? `<div class="intro__foto">${imagen(foto, { sizes: "(max-width: 760px) 70vw, 34vw", alt: "", perezosa: false })}</div>` : ""}
+        <div class="intro__texto">
+          <p class="intro__nombre">${palabras.map((p, i) => `<span style="--i:${i}">${esc(p)}</span>`).join(" ")}</p>
+          <span class="intro__linea"></span>
+          <p class="intro__rol">Filmmaker</p>
+        </div>
+      </div>
+      <div class="intro__logo"><img src="${esc(C.logo)}" alt="" width="881" height="394"><span class="intro__brillo"></span></div>
+      <div class="intro__grano"></div>
+      <button type="button" class="intro__saltar">Saltar intro</button>`;
+    document.body.appendChild(el);
+    document.body.classList.add("bloqueado");
+
+    const logo = $(".intro__logo", el);
+    const escena = $(".intro__escena", el);
+    const brillo = $(".intro__brillo", el);
+    const anims = [];
+    const anima = (nodo, frames, opciones) => { const a = nodo.animate(frames, { fill: "both", ...opciones }); anims.push(a); return a; };
+
+    // 1 · Aparece el logo y lo recorre un brillo
+    anima(logo, [{ opacity: 0, transform: "scale(.88)", filter: "blur(10px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0px)" }],
+      { duration: 1300, easing: "cubic-bezier(.16,1,.3,1)" });
+    anima(brillo, [{ backgroundPosition: "160% 0" }, { backgroundPosition: "-60% 0" }],
+      { duration: 1100, delay: 700, easing: "cubic-bezier(.4,0,.2,1)" });
+    // 2 · Viajamos hacia dentro del lazo izquierdo del infinito
+    anima(logo, [{ transform: "scale(1)", filter: "blur(0px)", opacity: 1 },
+                 { transform: "scale(2.4)", filter: "blur(0px)", opacity: 1, offset: .5 },
+                 { transform: "scale(60)", filter: "blur(6px)", opacity: 0 }],
+      { duration: 1700, delay: 1700, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
+    // 3 · Al otro lado: tu foto y tu nombre
+    anima(escena, [{ opacity: 0, transform: "scale(1.35)", filter: "blur(12px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0px)" }],
+      { duration: 1400, delay: 3150, easing: "cubic-bezier(.16,1,.3,1)" });
+    $$(".intro__nombre span", el).forEach((sp, i) => anima(sp,
+      [{ opacity: 0, transform: "translateY(18px)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
+      { duration: 900, delay: 3550 + i * 140, easing: "cubic-bezier(.25,.46,.45,.94)" }));
+    anima($(".intro__linea", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 700, delay: 4000, easing: "cubic-bezier(.16,1,.3,1)" });
+    anima($(".intro__rol", el), [{ opacity: 0, letterSpacing: ".1em" }, { opacity: 1, letterSpacing: ".5em" }], { duration: 1000, delay: 4150, easing: "ease-out" });
+    // 4 · Nos adentramos en la foto y entramos en la web
+    anima(escena, [{ transform: "scale(1)", opacity: 1, filter: "blur(0px)" }, { transform: "scale(2.2)", opacity: 0, filter: "blur(8px)" }],
+      { duration: 1100, delay: 5600, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
+    const final = anima(el, [{ backgroundColor: "rgba(10,9,9,1)" }, { backgroundColor: "rgba(10,9,9,0)" }],
+      { duration: 700, delay: 6200, easing: "ease-out" });
+
+    let cerrado = false;
+    const terminar = (rapido) => {
+      if (cerrado) return;
+      cerrado = true;
+      document.removeEventListener("keydown", teclas);
+      const quitar = () => {
+        el.remove();
+        if ($("#ventanaProyecto").hidden) document.body.classList.remove("bloqueado");
+        // La portada empieza sus animaciones al entrar
+        $$(".portada *").forEach((n) => n.getAnimations().forEach((a) => { a.cancel(); a.play(); }));
+      };
+      if (rapido) {
+        anims.forEach((a) => a.pause());
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-out", fill: "both" }).onfinish = quitar;
+      } else quitar();
+    };
+    const teclas = (e) => { if (e.key === "Escape" || e.key === "Enter") terminar(true); };
+    document.addEventListener("keydown", teclas);
+    $(".intro__saltar", el).addEventListener("click", () => terminar(true));
+    final.onfinish = () => terminar(false);
+  }
+
   /* ---------- Arranque --------------------------------------------- */
   const tituloOriginal = document.title;
   pintarTextos();
@@ -742,4 +826,5 @@
   menuMovil();
   animacionesScroll();
   if (location.hash.startsWith("#proyecto/")) segunHash();
+  intro();
 })();
