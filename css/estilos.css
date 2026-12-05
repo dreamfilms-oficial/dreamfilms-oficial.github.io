@@ -1189,3 +1189,16 @@ body.bloqueado .tc { opacity: 0; }
 .tira__pista i { font-style: normal; color: var(--acento); font-size: clamp(20px, 2.4vw, 34px); }
 
 @media (prefers-reduced-motion: reduce) { .tc { transition: none; } }
+
+/* ---------- Intro fluida: sin desenfoques ni mezclas costosas -------- */
+.intro__haces { filter: none; width: 110vmax; height: 110vmax; }
+.intro__haces i { filter: none; background: linear-gradient(to bottom, transparent 0%, rgba(229, 86, 74, .10) 35%, rgba(255, 235, 220, .12) 50%, rgba(229, 86, 74, .10) 65%, transparent 100%); }
+.intro__ab { mix-blend-mode: normal; opacity: 0; }
+.intro__grano { animation: none; }
+.intro__logo, .intro__escena, .intro__haces { will-change: transform, opacity; backface-visibility: hidden; }
+.intro__lugar {
+  margin: 4px 0 0; font-family: var(--serif); font-style: italic; color: var(--texto);
+  font-size: clamp(22px, 2.4vw, 34px); letter-spacing: .04em;
+}
+
+.intro__lugar { font-style: normal; text-transform: uppercase; letter-spacing: .28em; font-size: clamp(24px, 2.8vw, 40px); }

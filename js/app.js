@@ -859,6 +859,7 @@
             `<span class="intro__palabra">${Array.from(p).map((l) => `<span class="intro__letra">${esc(l)}</span>`).join("")}</span>`).join(" ")}</p>
           <span class="intro__linea"></span>
           <p class="intro__rol">Filmmaker</p>
+          <p class="intro__lugar">Córdoba</p>
         </div>
       </div>
       <div class="intro__haces" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -882,7 +883,7 @@
     const anima = (nodo, frames, opciones) => { const a = nodo.animate(frames, { fill: "both", ...opciones }); anims.push(a); return a; };
 
     // 1 · Aparece el logo y lo recorre un brillo
-    anima(logo, [{ opacity: 0, transform: "scale(.88)", filter: "blur(10px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0px)" }],
+    anima(logo, [{ opacity: 0, transform: "scale(.88)" }, { opacity: 1, transform: "scale(1)" }],
       { duration: 1300, easing: "cubic-bezier(.16,1,.3,1)" });
     anima(brillo, [{ backgroundPosition: "160% 0" }, { backgroundPosition: "-60% 0" }],
       { duration: 1100, delay: 700, easing: "cubic-bezier(.4,0,.2,1)" });
@@ -901,12 +902,13 @@
     anima($(".intro__destello", el), [{ opacity: 0, transform: "scale(.6)" }, { opacity: .85, transform: "scale(1)", offset: .35 }, { opacity: 0, transform: "scale(1.3)" }],
       { duration: 650, delay: 3050, easing: "ease-out" });
     // 2 · Viajamos hacia dentro del lazo izquierdo del infinito
-    anima(logo, [{ transform: "scale(1)", filter: "blur(0px)", opacity: 1 },
-                 { transform: "scale(2.4)", filter: "blur(0px)", opacity: 1, offset: .5 },
-                 { transform: "scale(60)", filter: "blur(6px)", opacity: 0 }],
+    anima(logo, [{ transform: "scale(1)", opacity: 1 },
+                 { transform: "scale(2.4)", opacity: 1, offset: .5 },
+                 { transform: "scale(26)", opacity: 1, offset: .92 },
+                 { transform: "scale(30)", opacity: 0 }],
       { duration: 1700, delay: 1700, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
     // 3 · Al otro lado: tu foto y tu nombre
-    anima(escena, [{ opacity: 0, transform: "scale(1.35)", filter: "blur(12px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0px)" }],
+    anima(escena, [{ opacity: 0, transform: "scale(1.3)" }, { opacity: 1, transform: "scale(1)" }],
       { duration: 1400, delay: 3150, easing: "cubic-bezier(.16,1,.3,1)" });
     // El nombre entra letra a letra: de desenfocado a nítido
     $$(".intro__letra", el).forEach((l, i) => anima(l,
@@ -929,11 +931,14 @@
       temporizadores.push(cifra);
     }, 4200);
     const temporizadores = [inicioRol];
+    const lugar = $(".intro__lugar", el);
+    anima(lugar, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 4950, easing: "cubic-bezier(.16,1,.3,1)" });
+    temporizadores.push(setTimeout(() => descifrar(lugar, 650), 4950));
     // 4 · Nos adentramos en la foto y entramos en la web
-    anima(escena, [{ transform: "scale(1)", opacity: 1, filter: "blur(0px)" }, { transform: "scale(2.2)", opacity: 0, filter: "blur(8px)" }],
-      { duration: 1100, delay: 5600, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
+    anima(escena, [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(2.2)", opacity: 0 }],
+      { duration: 1100, delay: 6400, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" });
     const final = anima(el, [{ backgroundColor: "rgba(10,9,9,1)" }, { backgroundColor: "rgba(10,9,9,0)" }],
-      { duration: 700, delay: 6200, easing: "ease-out" });
+      { duration: 700, delay: 7000, easing: "ease-out" });
 
     let cerrado = false;
     const terminar = (rapido) => {
