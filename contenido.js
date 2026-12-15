@@ -117,6 +117,21 @@ window.CONTENIDO = {
   // Para que una sección se vea como rejilla de vídeos, añade  tipo: "videos"
   secciones: [
     {
+      titulo: "Cortometrajes",
+      proyectos: [
+        {
+          titulo: "FELIZ AÑO",
+          cliente: "",
+          año: "2026",
+          papel: "Dirección",
+          descripcion: "Equipo técnico: Dirección, cámara y montaje: Ángel Pérez Castillo. Guion: Ángel Pérez Castillo y Jesús Pérez Castillo. Dirección de iluminación: Jesús Pérez Castillo. Sonido directo y postproducción de sonido: Marina López Suárez. Script y claqueta: Laura Guzmán Dorado. Reparto: Javier Osuna Molina, Daniel Veleiro Trenas y Cristina Tabares Bernal.",
+          carpeta: "cortometrajes",
+          portada: "rodaje-1-web.jpg",
+          videos: []
+        }
+      ]
+    },
+    {
       titulo: "Bodas",
       proyectos: [
         {
