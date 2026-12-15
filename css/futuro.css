@@ -65,3 +65,9 @@ body:has(.cursor--activo) .df-cursor,body:has(.cursor--activo) .df-punto{opacity
 @media (pointer:coarse){.df-cursor,.df-punto{display:none}}
 @media (max-width:640px){.df-logo{width:64px;top:16px;right:14px}.df-logo.en-pantalla{opacity:.85}.tarjeta__imagen,.foto{border-radius:14px}}
 @media (prefers-reduced-motion:reduce){body::before,.df-logo.en-pantalla,.df-logo.en-pantalla::after,.foto.df-en-pantalla{animation:none!important}.df-logo{opacity:.95;transform:none;transition:none}.df-cursor,.df-punto{display:none}.revelar{transition:none;filter:none}.tarjeta__imagen,.tarjeta__imagen img,.foto,.foto img,.boton,.filtro{transition:none}}
+
+/* Ajustes tras verificar en vivo */
+.etiqueta{color:var(--rojo);text-shadow:0 0 16px rgba(255,30,20,.65)}
+.tarjeta__imagen{clip-path:none!important;border-width:1px!important}
+.df-logo{top:96px}
+@media (max-width:640px){.df-logo{top:82px}}
