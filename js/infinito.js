@@ -2,7 +2,7 @@
 (function () { 'use strict';
               var SECCIONES = [
                 { id: 'cortometrajes', titulo: 'Cortometrajes', sub: 'FELIZ AÑO', img: 'fotos/cortometrajes/rodaje-1-web.jpg', srcset: 'fotos/cortometrajes/rodaje-1-web.jpg 1067w', w: 1067, h: 1600 },
-                { id: 'proyectos', titulo: 'Proyectos', sub: 'Teatro · ESAD', img: 'img/la-celestina/01-3200.webp', srcset: 'img/la-celestina/01-800.webp 800w, img/la-celestina/01-1600.webp 1600w, img/la-celestina/01-2400.webp 2400w, img/la-celestina/01-3200.webp 3200w', w: 3200, h: 2133 },
+                { id: 'proyectos', titulo: 'Proyectos', sub: 'Trabajos', img: 'img/la-celestina/01-3200.webp', srcset: 'img/la-celestina/01-800.webp 800w, img/la-celestina/01-1600.webp 1600w, img/la-celestina/01-2400.webp 2400w, img/la-celestina/01-3200.webp 3200w', w: 3200, h: 2133 },
                 { id: 'sobre-mi', titulo: 'Sobre mí', sub: 'Ángel Pérez Castillo', img: 'img/_web/sobre-mi-1517.webp', srcset: 'img/_web/sobre-mi-800.webp 570w, img/_web/sobre-mi-1517.webp 1080w', w: 1080, h: 1517 },
                 { id: 'contacto', titulo: 'Hablemos', sub: 'Contacto', img: 'img/esad/05-3200.webp', srcset: 'img/esad/05-800.webp 800w, img/esad/05-1600.webp 1600w, img/esad/05-2400.webp 2400w, img/esad/05-3200.webp 3200w', w: 3200, h: 2133 }
                 ];
