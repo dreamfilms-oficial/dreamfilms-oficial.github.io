@@ -746,6 +746,43 @@ a, button, .tarjeta__enlace, .video { -webkit-tap-highlight-color: transparent; 
 .proximo__pregunta { display: inline-block; color: var(--acento); font-style: italic; animation: pregunta 2.8s ease-in-out infinite; }
 @keyframes pregunta { 0%, 100% { transform: rotate(-6deg); opacity: 1; } 50% { transform: rotate(6deg) translateY(-6px); opacity: .55; } }
 .proximo__frase { margin: 22px 0 0; font-size: clamp(17px, 1.5vw, 21px); color: var(--texto-suave); }
+.proximo__proyecto {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+.proximo__fotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 30px;
+}
+.proximo__fotos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.proximo__creditos {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px 40px;
+  margin-top: 34px;
+}
+.proximo__creditos ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.proximo__creditos li {
+  margin-top: 8px;
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .proximo__creditos { grid-template-columns: 1fr; }
+}
 .proximo__logo { width: clamp(140px, 14vw, 200px); height: auto; margin-top: 34px; opacity: .9; }
 .proximo__lider {
   position: relative; width: clamp(180px, 24vw, 320px); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
