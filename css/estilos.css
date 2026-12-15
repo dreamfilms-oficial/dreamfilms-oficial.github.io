@@ -731,6 +731,7 @@ a, button, .tarjeta__enlace, .video { -webkit-tap-highlight-color: transparent; 
 /* ---------- Próximamente: cortometrajes ---------------------------- */
 .proximo {
   position: relative; overflow: hidden;
+  overflow: clip;
   display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 100px); align-items: center;
   padding: clamp(80px, 14vh, 160px) var(--margen);
   background:
