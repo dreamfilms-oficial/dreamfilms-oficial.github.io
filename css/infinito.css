@@ -134,9 +134,9 @@ body.df-inf-on:not(.df-seccion-abierta) .tira__pista{animation:tira-bucle var(--
 
 /* Indicador de bajar en la portada */
 #inicio{position:relative}
-.df-bajar{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 18px;color:#ff4d4d;text-decoration:none;font-family:var(--serif);text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 18px rgba(230,0,0,.55)}
+.df-bajar{position:absolute;left:50%;bottom:max(96px,calc(env(safe-area-inset-bottom) + 88px));transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 18px;color:#ff4d4d;text-decoration:none;font-family:var(--serif);text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 18px rgba(230,0,0,.55)}
 .df-bajar-texto{font-family:var(--mono);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:#f2f2f2;padding-left:.36em}
 .df-bajar-flecha{font-size:32px;line-height:1.05;animation:df-rebote 1.8s ease-in-out infinite}
 @keyframes df-rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-@media(hover:hover) and (pointer:fine){.df-bajar{cursor:none;bottom:24px}}
+@media(hover:hover) and (pointer:fine){.df-bajar{cursor:none;bottom:108px}}
 @media(prefers-reduced-motion:reduce){.df-bajar-flecha{animation:none}}
