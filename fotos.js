@@ -1,5 +1,31 @@
 /* Generado automáticamente por herramientas/preparar_fotos.py — no lo edites a mano. */
 window.FOTOS = {
+ "cortometrajes": [
+  {
+   "archivo": "rodaje-1-web.jpg",
+   "w": 1067,
+   "h": 1600,
+   "src": [
+    [
+     "fotos/cortometrajes/rodaje-1-web.jpg",
+     1067
+    ]
+   ],
+   "bn": true
+  },
+  {
+   "archivo": "rodaje-2-web.jpg",
+   "w": 1067,
+   "h": 1600,
+   "src": [
+    [
+     "fotos/cortometrajes/rodaje-2-web.jpg",
+     1067
+    ]
+   ],
+   "bn": true
+  }
+ ],
  "_portada-movil": [
   {
    "archivo": "1.jpg",
