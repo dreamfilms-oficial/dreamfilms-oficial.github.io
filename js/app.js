@@ -567,6 +567,7 @@
       ${fotosHtml ? `<div class="proximo__fotos revelar">${fotosHtml}</div>` : ""}
       ${creditosHtml ? `<div class="proximo__creditos revelar">${creditosHtml}</div>` : ""}
         ${lleno(C.logo) ? `<img class="proximo__logo revelar" src="${esc(C.logo)}" alt="${esc(C.productora || "")}" width="200" height="90" loading="lazy">` : ""}
+      <a class="proximo__bajar" href="#proyectos" aria-label="Seguir bajando a Proyectos"><span aria-hidden="true">↓</span></a>
       </div>`;
     el.hidden = false;
   }
