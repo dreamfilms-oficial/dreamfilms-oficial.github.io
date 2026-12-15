@@ -80,3 +80,6 @@ body.df-seccion-abierta .marquesina { display: none !important; }
 .df-card.pos-2 { opacity: .68; filter: blur(1.6px) brightness(.78); }
 .df-card-entrar { background: rgba(0,0,0,.48); }
 @media (max-width: 640px) { .df-inf-suelo { top: 48%; } .df-volver { padding: 11px 18px; min-height: 48px; } }
+
+body.df-seccion-abierta .tarjeta, body.df-seccion-abierta .tarjeta:not(.visible) { opacity: 1 !important; transform: none !important; filter: none !important; }
+body.df-seccion-abierta .tira { display: none !important; }
