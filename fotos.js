@@ -11,7 +11,7 @@ window.FOTOS = {
      1067
     ]
    ],
-   "bn": true
+   "bn": false
   },
   {
    "archivo": "rodaje-2-web.jpg",
@@ -23,7 +23,7 @@ window.FOTOS = {
      1067
     ]
    ],
-   "bn": true
+   "bn": false
   }
  ],
  "_portada-movil": [
