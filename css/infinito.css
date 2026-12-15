@@ -71,3 +71,5 @@ body.df-seccion-abierta #inicio { display: none; }
 .df-card-contenido { justify-content: flex-end; padding-bottom: 10%; }
 .df-card.pos-0:hover img { transform: none; opacity: 1; }
 .df-card-titulo, .df-card-sub, .df-card-num { text-shadow: 0 2px 16px rgba(0,0,0,.95), 0 1px 4px rgba(0,0,0,.95); }
+
+@media (max-width: 640px) { .df-inf-suelo { width: 112%; top: 54%; } .df-inf-escena { height: min(60svh, 540px); } .df-card-contenido { padding-bottom: 8%; gap: 4px; } }
