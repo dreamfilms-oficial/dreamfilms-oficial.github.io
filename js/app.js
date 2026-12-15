@@ -549,16 +549,23 @@
     const P = C.proximamente;
     const el = $("#cortometrajes");
     if (!P || !lleno(P.titulo)) return;
+    const fotos = (Array.isArray(P.imagenes) ? P.imagenes : []).filter((f) => f && lleno(f.src));
+    const creditos = (Array.isArray(P.creditos) ? P.creditos : []).filter((g) => g && lleno(g.titulo) && Array.isArray(g.lineas) && g.lineas.some(lleno));
+    const fotosHtml = fotos.map((f) => '<img src="' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy">').join("");
+    const creditosHtml = creditos.map((g) => '<div><h3 class="etiqueta">' + esc(g.titulo) + '</h3><ul>' + g.lineas.filter(lleno).map((l) => '<li>' + esc(l) + '</li>').join("") + '</ul></div>').join("");
     el.innerHTML = `
       <div class="proximo__lider" aria-hidden="true">
         <span class="proximo__aguja"></span>
         <span class="proximo__cruz"></span>
-        <span class="proximo__num">3</span><span class="proximo__num">2</span><span class="proximo__num">1</span><span class="proximo__num">?</span>
+        <span class="proximo__num">3</span><span class="proximo__num">2</span><span class="proximo__num">1</span>${fotos.length ? "" : '<span class="proximo__num">?</span>'}
       </div>
       <div class="proximo__texto">
         <p class="etiqueta revelar">${esc(P.etiqueta || "Próximamente")}</p>
-        <h2 class="proximo__titulo revelar" id="tituloProximo">${esc(P.titulo)} <span class="proximo__pregunta" aria-label="(próximamente)">¿?</span></h2>
-        ${lleno(P.texto) ? `<p class="proximo__frase revelar">${esc(P.texto)}</p>` : ""}
+        <h2 class="proximo__titulo revelar" id="tituloProximo">${esc(P.titulo)}${fotos.length ? "" : ' <span class="proximo__pregunta" aria-label="(próximamente)">?</span>'}</h2>
+        ${lleno(P.proyecto) ? `<p class="proximo__proyecto revelar">${esc(P.proyecto)}</p>` : ""}
+      ${lleno(P.texto) ? `<p class="proximo__frase revelar">${esc(P.texto)}</p>` : ""}
+      ${fotosHtml ? `<div class="proximo__fotos revelar">${fotosHtml}</div>` : ""}
+      ${creditosHtml ? `<div class="proximo__creditos revelar">${creditosHtml}</div>` : ""}
         ${lleno(C.logo) ? `<img class="proximo__logo revelar" src="${esc(C.logo)}" alt="${esc(C.productora || "")}" width="200" height="90" loading="lazy">` : ""}
       </div>`;
     el.hidden = false;
