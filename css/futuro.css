@@ -84,3 +84,6 @@ body:has(.cursor--activo) .df-cursor,body:has(.cursor--activo) .df-punto{opacity
 @media (prefers-reduced-motion:reduce){.portada__fondo{transform:none}}
 
 body::before{background:radial-gradient(38% 32% at 18% 22%,rgba(255,30,20,.20),transparent 70%),radial-gradient(42% 36% at 84% 78%,rgba(140,8,0,.34),transparent 72%),radial-gradient(30% 26% at 72% 12%,rgba(255,255,255,.05),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px),linear-gradient(160deg,#000,#0a0000 45%,#000);background-size:auto,auto,auto,6px 6px,auto}
+
+/* Fotos limpias: sin dither encima de las imágenes (solo queda en el fondo) */
+.tarjeta__imagen::after,.foto::before,.cartel::after,.proximo__cartel::after,.sobre__foto::after,.visor__escena::before,.visor__escena::after{content:none!important;background:none!important;opacity:0!important}
