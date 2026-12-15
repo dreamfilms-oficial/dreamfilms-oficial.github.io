@@ -140,3 +140,15 @@ body.df-inf-on:not(.df-seccion-abierta) .tira__pista{animation:tira-bucle var(--
 @keyframes df-rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 @media(hover:hover) and (pointer:fine){.df-bajar{cursor:none;bottom:108px}}
 @media(prefers-reduced-motion:reduce){.df-bajar-flecha{animation:none}}
+
+/* Hablemos: enlaces claramente pulsables */
+#contacto .df-contacto-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:92vw;margin:14px auto;padding:16px 28px;border-radius:999px;border:1px solid rgba(255,77,77,.65);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(0,0,0,.58));box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18),0 0 24px rgba(230,0,0,.2);color:#fff!important;text-decoration:none!important;text-shadow:0 2px 10px rgba(0,0,0,.8);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+#contacto a[href^="mailto:"].df-contacto-btn{font-size:clamp(16px,5vw,25px);letter-spacing:.01em;word-break:break-all}
+#contacto a[href*="instagram.com"].df-contacto-btn,#contacto a[href*="youtube.com"].df-contacto-btn{font-size:clamp(15px,4.4vw,18px);letter-spacing:.14em}
+#contacto .df-contacto-btn svg{width:23px;height:23px;flex:0 0 auto;color:#ff4d4d}
+.df-contacto-icono{color:#ff4d4d;font-size:1.05em;line-height:1}
+.df-contacto-flecha{color:#ff4d4d;font-size:.95em;line-height:1}
+#contacto .df-contacto-btn:active{transform:scale(.98)}
+#contacto .df-contacto-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(hover:hover) and (pointer:fine){#contacto .df-contacto-btn{cursor:none}#contacto .df-contacto-btn:hover{transform:translateY(-2px);border-color:rgba(255,77,77,.95);box-shadow:0 18px 44px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.24),0 0 38px rgba(230,0,0,.42)}}
+@media(prefers-reduced-motion:reduce){#contacto .df-contacto-btn{transition:none}}
