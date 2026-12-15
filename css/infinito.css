@@ -73,3 +73,10 @@ body.df-seccion-abierta #inicio { display: none; }
 .df-card-titulo, .df-card-sub, .df-card-num { text-shadow: 0 2px 16px rgba(0,0,0,.95), 0 1px 4px rgba(0,0,0,.95); }
 
 @media (max-width: 640px) { .df-inf-suelo { width: 112%; top: 54%; } .df-inf-escena { height: min(60svh, 540px); } .df-card-contenido { padding-bottom: 8%; gap: 4px; } }
+
+body.df-seccion-abierta .revelar, body.df-seccion-abierta .revelar:not(.visible) { opacity: 1 !important; transform: none !important; filter: none !important; }
+body.df-seccion-abierta .marquesina { display: none !important; }
+.df-card.pos-1, .df-card.pos-3 { opacity: .92; filter: blur(.6px) brightness(.88); }
+.df-card.pos-2 { opacity: .68; filter: blur(1.6px) brightness(.78); }
+.df-card-entrar { background: rgba(0,0,0,.48); }
+@media (max-width: 640px) { .df-inf-suelo { top: 48%; } .df-volver { padding: 11px 18px; min-height: 48px; } }
