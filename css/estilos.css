@@ -783,6 +783,31 @@ a, button, .tarjeta__enlace, .video { -webkit-tap-highlight-color: transparent; 
 @media (max-width: 640px) {
   .proximo__creditos { grid-template-columns: 1fr; }
 }
+.proximo__bajar {
+  position: sticky;
+  bottom: 22px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 30px auto 0;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: rgba(15, 14, 13, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--acento);
+  font-size: 22px;
+  line-height: 1;
+  text-decoration: none;
+}
+.proximo__bajar span {
+  animation: flotar 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .proximo__bajar span { animation: none; }
+}
 .proximo__logo { width: clamp(140px, 14vw, 200px); height: auto; margin-top: 34px; opacity: .9; }
 .proximo__lider {
   position: relative; width: clamp(180px, 24vw, 320px); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
