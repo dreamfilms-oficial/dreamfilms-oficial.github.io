@@ -86,3 +86,10 @@ body.df-seccion-abierta .tira { display: none !important; }
 
 
 body.df-inf-on #proyectos .seccion { display: block; }
+
+body::before { background-image: none !important; }
+.df-card-sub { white-space: nowrap; font-size: 9.5px; letter-spacing: .18em; }
+.df-card:not(.pos-0) .df-card-entrar { display: none; }
+.df-card-contenido { justify-content: center; padding-top: 16%; }
+.df-card.pos-2 { opacity: .8; filter: blur(1.2px) brightness(.9); }
+body:has(#ventanaProyecto:not([hidden])) .df-volver, body:has(#visor:not([hidden])) .df-volver, body:has(button[aria-expanded="true"]) .df-volver { display: none !important; }
