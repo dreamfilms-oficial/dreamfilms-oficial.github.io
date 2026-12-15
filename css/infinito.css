@@ -56,3 +56,18 @@ body.df-seccion-abierta #portada, body.df-seccion-abierta #infinito { display: n
 @media (max-width: 640px) { .df-inf { padding: 84px 10px 34px; } .df-inf-escena { height: min(64svh, 540px); min-height: 470px; } .df-inf-suelo { width: 132%; top: 57%; } .df-card { width: min(64vw, 300px); } .df-card-titulo { font-size: clamp(27px, 8.4vw, 36px); } .df-card-contenido { padding: 9% 15%; } .df-card.pos-0 { transform: translate(-50%, -26%) scale(1); } .df-card.pos-1 { transform: translate(calc(-50% + 33vw), -84%) scale(.5); } .df-card.pos-3 { transform: translate(calc(-50% - 33vw), -84%) scale(.5); } .df-card.pos-2 { transform: translate(-50%, -140%) scale(.38); } .df-flecha { width: 56px; height: 56px; top: auto; bottom: 6px; transform: none; } .df-flecha:active { transform: scale(.94); } .df-flecha-izq { left: 8px; } .df-flecha-der { right: 8px; } .df-inf-ayuda { max-width: 78vw; line-height: 1.9; } .df-volver { left: 14px; bottom: 16px; } }
 @media (max-height: 560px) and (orientation: landscape) { .df-inf { min-height: auto; } .df-inf-escena { height: 440px; min-height: 440px; } }
 @media (prefers-reduced-motion: reduce) { .df-card, .df-card img, .df-card-entrar, .df-flecha, .df-volver { transition: none !important; } .df-inf-trazo-fino { animation: none; } body.df-inf-on .seccion.df-abierta { animation: none; } }
+
+/* Estructura real de la web + fotos limpias al 100% */
+body.df-inf-on #cortometrajes, body.df-inf-on #proyectos, body.df-inf-on #sobre-mi, body.df-inf-on #contacto { display: none; }
+body.df-inf-on #cortometrajes.df-abierta, body.df-inf-on #proyectos.df-abierta, body.df-inf-on #sobre-mi.df-abierta, body.df-inf-on #contacto.df-abierta { display: block; margin-top: 0; min-height: 100svh; padding-top: clamp(104px, 14vh, 150px); animation: df-entra .55s cubic-bezier(.22,.8,.24,1) both; }
+body.df-seccion-abierta #inicio { display: none; }
+.df-inf-titulo, .df-card { color: var(--texto); }
+.portada__velo { display: none !important; }
+.portada__texto h1, .portada__texto p, .portada__eyebrow { text-shadow: 0 2px 18px rgba(0,0,0,.9), 0 1px 4px rgba(0,0,0,.9); }
+.tarjeta__imagen::before, .tarjeta__imagen::after, .foto::before, .foto::after, .cartel::after, .proximo__cartel::after, .sobre__foto::after, .visor__escena::before, .visor__escena::after { content: none !important; background: none !important; }
+.tarjeta:hover img, .foto:hover img, .revelar, .revelar:not(.visible) { filter: none !important; }
+.df-card img { opacity: 1; }
+.df-card::after { background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,.44) 100%); }
+.df-card-contenido { justify-content: flex-end; padding-bottom: 10%; }
+.df-card.pos-0:hover img { transform: none; opacity: 1; }
+.df-card-titulo, .df-card-sub, .df-card-num { text-shadow: 0 2px 16px rgba(0,0,0,.95), 0 1px 4px rgba(0,0,0,.95); }
