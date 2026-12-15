@@ -126,3 +126,8 @@ body:has(#ventanaProyecto:not([hidden])) .df-volver, body:has(#visor:not([hidden
   .df-card:not(.pos-0):hover{box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px rgba(255,77,77,.65),0 0 42px rgba(230,0,0,.34)}
   .df-flecha:hover{transform:translateY(-50%) scale(1.07);border-color:rgba(255,77,77,.9);box-shadow:0 0 34px rgba(230,0,0,.45)}
 }
+
+/* Marquesina bajo el infinito, en movimiento continuo */
+body.df-inf-on:not(.df-seccion-abierta) .tira{display:block!important;position:relative;z-index:3;margin:0}
+body.df-inf-on:not(.df-seccion-abierta) .tira__pista{animation:tira-bucle var(--duracion,30s) linear infinite!important;animation-play-state:running!important;will-change:transform}
+@media(prefers-reduced-motion:reduce){body.df-inf-on .tira__pista{animation:none!important}}
