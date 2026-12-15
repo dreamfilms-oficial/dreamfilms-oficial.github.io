@@ -58,12 +58,36 @@ window.CONTENIDO = {
   instagram: "dreamfilms_oficial",   // solo el usuario, sin @
   youtube: "https://www.youtube.com/@Dream_films__",
 
-  /* --- Próximamente (bloque final antes de «Sobre mí») -------------- */
+  /* --- Cortometrajes (bloque final antes de «Sobre mí») -------------- */
   // Para quitarlo, deja  proximamente: null
   proximamente: {
     titulo: "Cortometrajes",
-    texto: "Lo próximo de Dream Films ya se está escribiendo.",
-    etiqueta: "Próximamente"
+    imagenes: [
+      { src: "fotos/cortometrajes/rodaje-1-web.jpg", alt: "Claqueta del rodaje de FELIZ AÑO" },
+      { src: "fotos/cortometrajes/rodaje-2-web.jpg", alt: "Manos escribiendo en la claqueta del rodaje de FELIZ AÑO" }
+    ],
+    creditos: [
+      {
+        titulo: "Equipo técnico",
+        lineas: [
+          "Dirección, cámara y montaje: Ángel Pérez Castillo",
+          "Guion: Ángel Pérez Castillo y Jesús Pérez Castillo",
+          "Dirección de iluminación: Jesús Pérez Castillo",
+          "Sonido directo y postproducción de sonido: Marina López Suárez",
+          "Script y claqueta: Laura Guzmán Dorado"
+        ]
+      },
+      {
+        titulo: "Reparto",
+        lineas: [
+          "Javier Osuna Molina",
+          "Daniel Veleiro Trenas",
+          "Cristina Tabares Bernal"
+        ]
+      }
+    ],
+    etiqueta: "Cortometraje · 2026",
+    proyecto: "FELIZ AÑO"
   },
 
   /* --- Secciones y proyectos ----------------------------------------- */
