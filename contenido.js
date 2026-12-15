@@ -56,7 +56,7 @@ window.CONTENIDO = {
   /* --- Contacto (público: nada de teléfono ni dirección) ------------- */
   correo: "dfilmsproductora@gmail.com",
   instagram: "dreamfilms_oficial",   // solo el usuario, sin @
-  youtube: "https://www.youtube.com/@Dream_films__",
+  youtube: "https://www.youtube.com/@dream_films__",
 
   /* --- Cortometrajes (bloque final antes de «Sobre mí») -------------- */
   // Para quitarlo, deja  proximamente: null
