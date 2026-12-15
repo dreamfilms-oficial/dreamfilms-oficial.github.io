@@ -82,3 +82,5 @@ body:has(.cursor--activo) .df-cursor,body:has(.cursor--activo) .df-punto{opacity
 .cerrar,.visor__flecha{border-radius:50%!important;background:rgba(255,255,255,.06)!important;backdrop-filter:blur(10px);transition:transform .3s,background .3s,box-shadow .3s}
 .cerrar:hover,.visor__flecha:hover{background:rgba(255,30,20,.85)!important;transform:scale(1.1);box-shadow:var(--df-brillo)}
 @media (prefers-reduced-motion:reduce){.portada__fondo{transform:none}}
+
+body::before{background:radial-gradient(38% 32% at 18% 22%,rgba(255,30,20,.20),transparent 70%),radial-gradient(42% 36% at 84% 78%,rgba(140,8,0,.34),transparent 72%),radial-gradient(30% 26% at 72% 12%,rgba(255,255,255,.05),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px),linear-gradient(160deg,#000,#0a0000 45%,#000);background-size:auto,auto,auto,6px 6px,auto}
