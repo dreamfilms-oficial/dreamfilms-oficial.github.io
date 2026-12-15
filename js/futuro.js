@@ -10,7 +10,7 @@
     var logo = document.createElement('div');
     logo.className = 'df-logo';
     logo.setAttribute('aria-hidden', 'true');
-    logo.innerHTML = '<img src="imagenes/logo-dreamfilms.png" alt="" loading="lazy">';
+    logo.innerHTML = '<img src="img/logo-dreamfilms.png" alt="" loading="lazy">';
     seccion.appendChild(logo);
   });
 
