@@ -87,3 +87,8 @@ body::before{background:radial-gradient(38% 32% at 18% 22%,rgba(255,30,20,.20),t
 
 /* Fotos limpias: sin dither encima de las imágenes (solo queda en el fondo) */
 .tarjeta__imagen::after,.foto::before,.cartel::after,.proximo__cartel::after,.sobre__foto::after,.visor__escena::before,.visor__escena::after{content:none!important;background:none!important;opacity:0!important}
+
+/* Cada sección principal en un gran óvalo vertical de cristal negro/rojo */
+#cortometrajes,#proyectos,#sobre-mi,#contacto{width:min(1240px,calc(100% - clamp(20px,5vw,64px)));margin:clamp(30px,6vh,76px) auto;border-radius:clamp(76px,15vw,210px)/clamp(64px,11vw,170px);border:1px solid rgba(255,43,29,.38);background:radial-gradient(90% 55% at 50% 0%,rgba(255,30,20,.14),transparent 62%),linear-gradient(180deg,rgba(14,14,14,.72),rgba(30,0,0,.55) 52%,rgba(8,8,8,.78));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 38px 90px rgba(0,0,0,.78),0 0 0 1px rgba(0,0,0,.65),0 22px 70px rgba(255,30,20,.14),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 90px rgba(255,30,20,.05);padding-left:clamp(30px,7vw,104px);padding-right:clamp(30px,7vw,104px);scroll-margin-top:96px}
+#cortometrajes .df-logo,#proyectos .df-logo,#sobre-mi .df-logo,#contacto .df-logo{top:clamp(86px,10vw,124px);right:clamp(40px,8vw,104px)}
+@media (max-width:640px){#cortometrajes,#proyectos,#sobre-mi,#contacto{width:calc(100% - 20px);margin:24px auto;border-radius:74px/62px;padding-left:26px;padding-right:26px}#cortometrajes .df-logo,#proyectos .df-logo,#sobre-mi .df-logo,#contacto .df-logo{top:82px;right:34px}}
