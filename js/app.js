@@ -554,10 +554,10 @@
     const fotosHtml = fotos.map((f) => '<img src="' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy">').join("");
     const creditosHtml = creditos.map((g) => '<div><h3 class="etiqueta">' + esc(g.titulo) + '</h3><ul>' + g.lineas.filter(lleno).map((l) => '<li>' + esc(l) + '</li>').join("") + '</ul></div>').join("");
     el.innerHTML = `
-      <div class="proximo__lider" aria-hidden="true">
-        <span class="proximo__aguja"></span>
-        <span class="proximo__cruz"></span>
-        <span class="proximo__num">3</span><span class="proximo__num">2</span><span class="proximo__num">1</span>${fotos.length ? "" : '<span class="proximo__num">?</span>'}
+      <div class="proximo__claqueta" aria-hidden="true">
+        <span class="claqueta__tapa"></span>
+        <span class="claqueta__cuerpo">
+        <span class="claqueta__fila"><small>PROD.</small><strong>DREAM FILMS</strong></span><span class="claqueta__fila"><small>ESCENA</small><strong>CORTOMETRAJE</strong></span><span class="claqueta__fila claqueta__fila--rec"><small>TOMA</small><strong><i></i>REC</strong></span></span>
       </div>
       <div class="proximo__texto">
         <p class="etiqueta revelar">${esc(P.etiqueta || "Próximamente")}</p>
