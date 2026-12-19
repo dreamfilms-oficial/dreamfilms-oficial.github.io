@@ -1131,7 +1131,7 @@
 introV2();
   function introV2() { const $ = (s, r) => (r || document).querySelector(s);
     const forzada = new URLSearchParams(location.search).has("intro");
-    if (!forzada && sessionStorage.getItem("introVista")) return;
+    if (!forzada && (sessionStorage.getItem("introVista") || location.hash.startsWith("#proyecto/") || window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     const FOTOS = [
       "img/esad/01-800.webp","img/esad/02-800.webp","img/esad/03-800.webp","img/esad/04-800.webp","img/esad/05-800.webp","img/esad/06-800.webp",
       "img/bodas/01-800.webp","img/bodas/02-800.webp","img/bodas/03-800.webp","img/bodas/04-800.webp","img/bodas/05-800.webp",
@@ -1293,7 +1293,7 @@ introV2();
         el.remove();
         const ventana = $("#ventanaProyecto");
         if (!ventana || ventana.hidden) document.body.classList.remove("bloqueado");
-        document.querySelectorAll("#portada *, #menu, #menu *").forEach((n) => {
+        document.querySelectorAll(".portada, .portada *, #menu, #menu *").forEach((n) => {
           if (n.getAnimations) n.getAnimations().forEach((a) => { try { a.currentTime = 0; a.play(); } catch (e) {} });
         });
       }, 720);
