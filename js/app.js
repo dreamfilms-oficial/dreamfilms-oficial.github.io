@@ -1126,5 +1126,197 @@
   titulosDescifrados();
   codigoDeTiempo();
   if (location.hash.startsWith("#proyecto/")) segunHash();
-  intro();
+  /* intro anterior sustituida por introV2 */
 })();
+introV2();
+  function introV2() { const $ = (s, r) => (r || document).querySelector(s);
+    const forzada = new URLSearchParams(location.search).has("intro");
+    if (!forzada && sessionStorage.getItem("introVista")) return;
+    const FOTOS = [
+      "img/esad/01-800.webp","img/esad/02-800.webp","img/esad/03-800.webp","img/esad/04-800.webp","img/esad/05-800.webp","img/esad/06-800.webp",
+      "img/bodas/01-800.webp","img/bodas/02-800.webp","img/bodas/03-800.webp","img/bodas/04-800.webp","img/bodas/05-800.webp",
+      "img/la-celestina/01-800.webp","img/la-celestina/02-800.webp","img/la-celestina/03-800.webp",
+      "img/gala/01-800.webp","img/gala/02-800.webp","img/gala/03-800.webp",
+      "img/parejas/01-800.webp","img/parejas/02-800.webp","img/parejas/03-800.webp","img/parejas/04-800.webp",
+      "img/personajes/01-800.webp","img/personajes/02-800.webp","img/personajes/03-800.webp","img/personajes/04-800.webp",
+      "img/circo-y-danza/01-800.webp","img/circo-y-danza/02-800.webp","img/circo-y-danza/03-800.webp",
+      "img/asfixia/01-800.webp","img/asfixia/02-800.webp","img/asfixia/03-800.webp",
+      "img/pobreza/01-800.webp","img/pobreza/02-800.webp","img/pobreza/03-800.webp",
+      "img/gervasio-sanchez/01-800.webp","img/gervasio-sanchez/02-800.webp","img/gervasio-sanchez/03-800.webp",
+      "img/retrato-bicolor/01-800.webp",
+      "fotos/cortometrajes/rodaje-1-web.jpg","fotos/cortometrajes/rodaje-2-web.jpg",
+      "fotos/cortometrajes/cartel-feliz-ano.jpg","fotos/cortometrajes/cartel-feliz-ano-manos.png",
+      "img/_web/portada-800.webp","img/_web/sobre-mi-800.webp"
+    ];
+    const el = document.createElement("div");
+    el.className = "intro2";
+    el.id = "intro";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "Intro de Dream Films");
+    el.innerHTML =
+      '<canvas aria-hidden="true"></canvas>' +
+      '<div class="intro2__final"><img src="img/logo-dream-films-sin-fondo.png" alt="Dream Films">' +
+      "<h1>DREAM FILMS</h1><p>Cine \u00b7 Bodas \u00b7 Eventos \u00b7 Corporativo</p>" +
+      "<small>\u00c1NGEL P\u00c9REZ CASTILLO \u2014 C\u00d3RDOBA</small></div>" +
+      '<div class="intro2__puerta"><img src="img/logo-dream-films-sin-fondo.png" alt="Dream Films">' +
+      '<button class="intro2__entrar" type="button">ENTRAR</button><span>Mejor con sonido</span></div>' +
+      '<button class="intro2__sonido" type="button" aria-label="Silenciar la intro">\uD83D\uDD0A</button>' +
+      '<button class="intro2__saltar" type="button">SALTAR INTRO</button>';
+    document.body.appendChild(el);
+    document.body.classList.add("bloqueado");
+    const canvas = $("canvas", el), ctx = canvas.getContext("2d");
+    const puerta = $(".intro2__puerta", el), finalEl = $(".intro2__final", el);
+    const btnSaltar = $(".intro2__saltar", el), btnSonido = $(".intro2__sonido", el);
+    let W = 0, H = 0, meteoros = [], estrellas = [], inicio = 0, raf = 0, audio = null, master = null, silenciado = false, cerrado = false;
+    const DUR = { vuelo: 1150, escalon: 52, formado: 3400, fusion: 900, total: 5200 };
+    const imagenes = FOTOS.map((n) => { const im = new Image(); im.src = n; return im; });
+    const suave = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const limitar = (x) => Math.max(0, Math.min(1, x));
+    function medir() {
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      estrellas = Array.from({ length: 110 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, a: Math.random() * .55 + .15 }));
+    }
+    function puntoInfinito(t, cx, cy, a) { const s = Math.sin(t), c = Math.cos(t), d = 1 + s * s; return { x: cx + a * c / d, y: cy + a * s * c / d }; }
+    function preparar() {
+      const cx = W / 2, cy = H * 0.46;
+      const a = Math.min(W * 0.41, H * 0.62, 560);
+      const base = Math.max(40, Math.min(84, Math.min(W, H) * 0.115));
+      meteoros = FOTOS.map((nombre, i) => {
+        const t = (i / FOTOS.length) * Math.PI * 2;
+        const destino = puntoInfinito(t, cx, cy, a);
+        const sig = puntoInfinito(t + 0.02, cx, cy, a);
+        const angulo = Math.atan2(sig.y - destino.y, sig.x - destino.x);
+        const dir = Math.atan2(destino.y - cy, destino.x - cx) + (Math.random() - .5) * 0.9;
+        const dist = Math.max(W, H) * 0.85 + Math.random() * 220;
+        return { img: imagenes[i], destino, anguloFinal: angulo * 0.35, origen: { x: cx + Math.cos(dir) * dist, y: cy + Math.sin(dir) * dist }, retraso: i * DUR.escalon + Math.random() * 90, tam: base * (0.82 + Math.random() * 0.42), giro: (Math.random() - .5) * 1.6, estela: [] };
+      });
+    }
+    function dibujarFoto(m, x, y, tam, rot, alfa) {
+      const im = m.img;
+      if (!im.complete || !im.naturalWidth) return;
+      const w = tam, h = tam * 0.74, r = 7;
+      ctx.save(); ctx.globalAlpha = alfa; ctx.translate(x, y); ctx.rotate(rot);
+      ctx.shadowColor = "rgba(255,70,50,.75)"; ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r); ctx.clip();
+      const esc = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+      ctx.drawImage(im, -im.naturalWidth * esc / 2, -im.naturalHeight * esc / 2, im.naturalWidth * esc, im.naturalHeight * esc);
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = alfa; ctx.translate(x, y); ctx.rotate(rot);
+      ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r); ctx.stroke(); ctx.restore();
+    }
+    function fotograma(ahora) {
+      const t = ahora - inicio;
+      ctx.clearRect(0, 0, W, H);
+      for (const e of estrellas) { ctx.globalAlpha = e.a; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      const fusion = limitar((t - DUR.formado) / DUR.fusion);
+      for (const m of meteoros) {
+        const p = limitar((t - m.retraso) / DUR.vuelo);
+        if (p <= 0) continue;
+        const e = suave(p);
+        const x = m.origen.x + (m.destino.x - m.origen.x) * e;
+        const y = m.origen.y + (m.destino.y - m.origen.y) * e - Math.sin(e * Math.PI) * 36;
+        if (p < 1) {
+          m.estela.push({ x, y }); if (m.estela.length > 14) m.estela.shift();
+          for (let i = 1; i < m.estela.length; i++) {
+            const q = i / m.estela.length;
+            ctx.strokeStyle = "rgba(255," + (90 + Math.round(120 * q)) + ",60," + (q * 0.55) + ")";
+            ctx.lineWidth = q * 5; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(m.estela[i - 1].x, m.estela[i - 1].y); ctx.lineTo(m.estela[i].x, m.estela[i].y); ctx.stroke();
+          }
+        } else m.estela.length = 0;
+        const rot = m.giro * (1 - e) + m.anguloFinal * e;
+        const tam = m.tam * (1.25 - 0.25 * e) * (1 - fusion * 0.55);
+        dibujarFoto(m, x, y, tam, rot, (0.25 + 0.75 * p) * (1 - fusion));
+      }
+      if (t > DUR.formado - 160 && t < DUR.formado + 520) {
+        const q = 1 - Math.abs(t - (DUR.formado + 160)) / 360;
+        const g = ctx.createRadialGradient(W / 2, H * 0.46, 0, W / 2, H * 0.46, Math.min(W, H) * 0.55);
+        g.addColorStop(0, "rgba(255,210,190," + (0.5 * Math.max(0, q)) + ")");
+        g.addColorStop(1, "rgba(255,60,40,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      }
+      const pf = suave(limitar((t - DUR.formado - 250) / 750));
+      finalEl.style.opacity = pf;
+      finalEl.style.transform = "translate(-50%,-50%) scale(" + (0.92 + 0.08 * pf) + ")";
+      if (t < DUR.total) raf = requestAnimationFrame(fotograma); else salir();
+    }
+    function sonido() {
+      try {
+        audio = new (window.AudioContext || window.webkitAudioContext)();
+        master = audio.createGain(); master.gain.value = silenciado ? 0 : 0.9; master.connect(audio.destination);
+        const ruido = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+        const datos = ruido.getChannelData(0);
+        for (let i = 0; i < datos.length; i++) datos[i] = Math.random() * 2 - 1;
+        function whoosh(cuando, tono, vol) {
+          const src = audio.createBufferSource(); src.buffer = ruido;
+          const f = audio.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.4;
+          f.frequency.setValueAtTime(tono, audio.currentTime + cuando);
+          f.frequency.exponentialRampToValueAtTime(tono * 4.2, audio.currentTime + cuando + 0.42);
+          const g = audio.createGain();
+          g.gain.setValueAtTime(0, audio.currentTime + cuando);
+          g.gain.linearRampToValueAtTime(vol, audio.currentTime + cuando + 0.16);
+          g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + cuando + 0.55);
+          src.connect(f); f.connect(g); g.connect(master);
+          src.start(audio.currentTime + cuando); src.stop(audio.currentTime + cuando + 0.6);
+        }
+        for (let i = 0; i < 16; i++) whoosh(0.12 + i * 0.17, 300 + Math.random() * 700, 0.05 + Math.random() * 0.05);
+        whoosh(2.55, 180, 0.16); whoosh(2.95, 140, 0.2);
+        const t0 = audio.currentTime + DUR.formado / 1000;
+        const osc = audio.createOscillator(), g = audio.createGain();
+        osc.frequency.setValueAtTime(120, t0); osc.frequency.exponentialRampToValueAtTime(38, t0 + 0.7);
+        g.gain.setValueAtTime(0.5, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.9);
+        osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0 + 1);
+        [220, 277.18, 329.63, 440].forEach((fr, i) => {
+          const o = audio.createOscillator(), og = audio.createGain();
+          o.type = "triangle"; o.frequency.value = fr;
+          og.gain.setValueAtTime(0, t0 + i * 0.07);
+          og.gain.linearRampToValueAtTime(0.07, t0 + i * 0.07 + 0.25);
+          og.gain.exponentialRampToValueAtTime(0.001, t0 + 2.1);
+          o.connect(og); og.connect(master); o.start(t0 + i * 0.07); o.stop(t0 + 2.2);
+        });
+      } catch (e) { audio = null; }
+    }
+    function salir() {
+      if (cerrado) return; cerrado = true;
+      cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", teclas);
+      window.removeEventListener("resize", alRedimensionar);
+      if (audio) { try { audio.close(); } catch (e) {} }
+      sessionStorage.setItem("introVista", "1");
+      el.classList.add("intro2--fuera");
+      setTimeout(() => {
+        el.remove();
+        const ventana = $("#ventanaProyecto");
+        if (!ventana || ventana.hidden) document.body.classList.remove("bloqueado");
+        document.querySelectorAll("#portada *, #menu, #menu *").forEach((n) => {
+          if (n.getAnimations) n.getAnimations().forEach((a) => { try { a.currentTime = 0; a.play(); } catch (e) {} });
+        });
+      }, 720);
+    }
+    function teclas(e) { if (e.key === "Escape") salir(); }
+    function alRedimensionar() { medir(); if (meteoros.length) preparar(); }
+    medir();
+    window.addEventListener("resize", alRedimensionar);
+    document.addEventListener("keydown", teclas);
+    btnSaltar.addEventListener("click", salir);
+    btnSonido.addEventListener("click", () => {
+      silenciado = !silenciado;
+      if (master) master.gain.value = silenciado ? 0 : 0.9;
+      btnSonido.textContent = silenciado ? "\uD83D\uDD07" : "\uD83D\uDD0A";
+      btnSonido.setAttribute("aria-label", silenciado ? "Activar el sonido de la intro" : "Silenciar la intro");
+    });
+    $(".intro2__entrar", el).addEventListener("click", () => {
+      puerta.classList.add("oculta");
+      el.classList.add("intro2--en-marcha");
+      finalEl.style.opacity = 0;
+      preparar(); sonido();
+      inicio = performance.now();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(fotograma);
+    });
+  }
