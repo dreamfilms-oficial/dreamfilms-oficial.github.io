@@ -63,6 +63,7 @@ window.CONTENIDO = {
   proximamente: {
     titulo: "Cortometrajes",
     imagenes: [
+      { src: "fotos/cortometrajes/cartel-oficial-feliz-año.jpg", alt: "Cartel oficial de FELIZ AÑO, estreno 29 de diciembre" },
       { src: "fotos/cortometrajes/cartel-feliz-ano.jpg", alt: "Cartel de FELIZ AÑO, estreno 29 de diciembre" },
       { src: "fotos/cortometrajes/cartel-feliz-ano-manos.png", alt: "Cartel rojo de FELIZ AÑO, manos con una taza de tila, estreno 29 de diciembre" },
        { src: "fotos/cortometrajes/rodaje-1-web.jpg", alt: "Claqueta del rodaje de FELIZ AÑO" },
