@@ -127,7 +127,7 @@ window.CONTENIDO = {
           cliente: "",
           año: "2026",
           papel: "Dirección",
-          descripcion: "Equipo técnico: Dirección, cámara y montaje: Ángel Pérez Castillo. Guion: Ángel Pérez Castillo y Jesús Pérez Castillo. Dirección de iluminación: Jesús Pérez Castillo. Sonido directo y postproducción de sonido: Marina López Suárez. Script y claqueta: Laura Guzmán Dorado. Reparto: Javier Osuna Molina, Daniel Veleiro Trenas y Cristina Tabares Bernal.",
+          descripcion: "Nochevieja. Un chico ayuda a una pareja a cargar unas cosas en el ascensor hasta que ellos llegan a su planta, donde les espera la fiesta. Él sigue hasta la suya y entra en casa solo. Cansado, se hace una tila y, tras dudarlo, enciende la televisión, sabiendo lo que se va a encontrar: la celebración del Año Nuevo en directo. Mientras todo el país brinda, él se encuentra solo, sin desearlo. Cortometraje de tres minutos sobre la soledad no deseada, con la colaboración de AFAEMO y el Teléfono de la Esperanza (717 003 717). Estreno 29 de diciembre de 2026. Equipo técnico: Dirección, cámara y montaje: Ángel Pérez Castillo. Guion: Ángel Pérez Castillo y Jesús Pérez Castillo. Dirección de iluminación: Jesús Pérez Castillo. Sonido directo y postproducción de sonido: Marina López Suárez. Script y claqueta: Laura Guzmán Dorado. Reparto: Javier Osuna Molina, Daniel Veleiro Trenas y Cristina Tabares Bernal. Ficha en Letterboxd: letterboxd.com/dreamfilmses · Vimeo: vimeo.com/dreamfilmses",
           carpeta: "cortometrajes",
           portada: "rodaje-1-web.jpg",
           videos: []
