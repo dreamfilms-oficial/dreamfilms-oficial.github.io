@@ -1164,6 +1164,16 @@ introV2();
       '<button class="intro2__saltar" type="button">SALTAR INTRO</button>';
     document.body.appendChild(el);
     document.body.classList.add("bloqueado");
+    // La animación de apertura de la portada espera en su fotograma 0 tras la
+    // intro: si corriera por detrás, al desvanecerse la intro se vería la
+    // página ya abierta y un segundo después la animación se repetiría.
+    const animApertura = [];
+    document.querySelectorAll(".portada, .portada *, #menu, #menu *").forEach((n) => {
+      if (n.getAnimations) n.getAnimations().forEach((a) => {
+        animApertura.push(a);
+        try { a.pause(); a.currentTime = 0; } catch (e) {}
+      });
+    });
     const canvas = $("canvas", el), ctx = canvas.getContext("2d");
     const puerta = $(".intro2__puerta", el), finalEl = $(".intro2__final", el);
     const btnSaltar = $(".intro2__saltar", el), btnSonido = $(".intro2__sonido", el);
@@ -1288,14 +1298,15 @@ introV2();
       window.removeEventListener("resize", alRedimensionar);
       if (audio) { try { audio.close(); } catch (e) {} }
       sessionStorage.setItem("introVista", "1");
+      // La apertura arranca en el mismo instante en que la intro empieza a
+      // desvanecerse, no al terminar el fundido: nada de ver la página
+      // abierta un segundo y luego la animación repetida.
+      animApertura.forEach((a) => { try { a.currentTime = 0; a.play(); } catch (e) {} });
       el.classList.add("intro2--fuera");
       setTimeout(() => {
         el.remove();
         const ventana = $("#ventanaProyecto");
         if (!ventana || ventana.hidden) document.body.classList.remove("bloqueado");
-        document.querySelectorAll(".portada, .portada *, #menu, #menu *").forEach((n) => {
-          if (n.getAnimations) n.getAnimations().forEach((a) => { try { a.currentTime = 0; a.play(); } catch (e) {} });
-        });
       }, 720);
     }
     function teclas(e) { if (e.key === "Escape") salir(); }
