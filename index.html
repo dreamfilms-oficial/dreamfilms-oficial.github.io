@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ángel Pérez Castillo · Filmmaker</title>
-  <meta name="description" content="Portfolio de Ángel Pérez Castillo (Dream Films), filmmaker y fotógrafo en Córdoba: bodas, eventos, artes escénicas, retrato y producto.">
+  <title>Dream Films | Productora audiovisual en Córdoba — Cine, bodas y corporativo</title>
+  <meta name="description" content="Dream Films, productora audiovisual en Córdoba de Ángel Pérez Castillo: cine, bodas, eventos y corporativo. Estreno de FELIZ AÑO el 29 de diciembre de 2026.">
   <meta name="author" content="Ángel Pérez Castillo">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://dreamfilms-oficial.github.io/">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://dreamfilms-oficial.github.io/">
-  <meta property="og:title" content="Ángel Pérez Castillo · Filmmaker">
-  <meta property="og:description" content="Filmmaker y fotógrafo · Dream Films. Bodas, eventos, artes escénicas, retrato y producto.">
+  <meta property="og:title" content="Dream Films · Productora audiovisual en Córdoba">
+  <meta property="og:description" content="Cine · Bodas · Eventos · Corporativo. FELIZ AÑO, estreno 29 de diciembre de 2026.">
   <meta property="og:image" content="https://dreamfilms-oficial.github.io/img/_web/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=202612181048"> <link rel="stylesheet" href="css/futuro.css?v=202612181048"><link rel="stylesheet" href="css/infinito.css?v=202612181051">
+  <link rel="stylesheet" href="css/estilos.css?v=202612181048"> <link rel="stylesheet" href="css/futuro.css?v=202612181048"><link rel="stylesheet" href="css/infinito.css?v=202612231430"><link rel="stylesheet" href="css/a24.css?v=202612231430">
 
   <script src="contenido.js?v=202612181048" defer></script>
   <script src="fotos.js?v=202612181048" defer></script>
-  <script src="js/app.js?v=202612181048" defer></script> <script src="js/futuro.js?v=202612181048" defer></script><script src="js/infinito.js?v=202612181051" defer></script>
+  <script src="js/app.js?v=202612181048" defer></script> <script src="js/futuro.js?v=202612181048" defer></script><script src="js/infinito.js?v=202612231430" defer></script>
 </head>
 <body>
   <a class="saltar" href="#proyectos">Saltar al contenido</a>
@@ -44,9 +44,11 @@
     </button>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#cortometrajes">Cortometrajes</a>
-      <a href="#proyectos">Proyectos</a>
+      <a href="#bodas">Bodas</a>
+      <a href="#corporativo">Corporativo</a>
       <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#prensa">Prensa</a>
+      <a class="menu__contacto" href="#contacto">Contacto</a>
     </nav>
   </header>
 
@@ -73,6 +75,25 @@
       </div>
     </section>
 
+
+    <!-- ESTRENO DESTACADO -->
+    <section class="destacado" id="destacado" aria-labelledby="tituloDestacado">
+      <div class="destacado__cartel">
+        <img src="fotos/cortometrajes/cartel-oficial-feliz-año.jpg" alt="Cartel oficial de FELIZ AÑO" width="2400" height="3600" loading="lazy">
+      </div>
+      <div class="destacado__texto">
+        <p class="etiqueta">Estreno · 29 de diciembre de 2026</p>
+        <h2 class="destacado__titulo" id="tituloDestacado">FELIZ AÑO</h2>
+        <p class="destacado__sub">Un cortometraje de Ángel Pérez Castillo</p>
+        <p class="destacado__frase">Tres minutos sobre la soledad en Nochevieja, mientras todo el país brinda.</p>
+        <p class="destacado__meta">Cortometraje · 2026 · Con la colaboración de AFAEMO y el Teléfono de la Esperanza (717 003 717)</p>
+        <div class="destacado__acciones">
+          <a class="boton-a24 boton-a24--rojo" href="#cortometrajes">Ver la ficha</a>
+          <a class="boton-a24" href="#prensa">Material de prensa</a>
+        </div>
+      </div>
+    </section>
+
     <!-- CORTOMETRAJES (se rellena desde contenido.js) -->
     <section class="proximo" id="cortometrajes" aria-labelledby="tituloProximo" hidden></section>
 
@@ -84,6 +105,41 @@
         <nav class="filtros revelar" id="filtros" aria-label="Secciones"></nav>
       </header>
       <div id="listaSecciones"></div>
+    </section>
+
+
+    <!-- CORPORATIVO -->
+    <section class="bloque a24-seccion" id="corporativo" aria-labelledby="tituloCorporativo">
+      <p class="etiqueta revelar">Dream Films para empresas y eventos</p>
+      <h2 class="bloque__titulo revelar" id="tituloCorporativo">Corporativo</h2>
+      <p class="a24-intro revelar">Vídeo y fotografía con mirada de cine para empresas, eventos y artes escénicas. Presupuesto personalizado según fecha, lugar y cobertura.</p>
+      <div class="a24-servicios revelar">
+        <article><h3>Vídeo corporativo</h3><p>Piezas para presentar tu empresa, tu equipo o tu proyecto sin perder naturalidad.</p></article>
+        <article><h3>Eventos</h3><p>Cobertura de galas, encuentros y actividades culturales, en foto y vídeo.</p></article>
+        <article><h3>Artes escénicas</h3><p>Teatro y danza fotografiados desde dentro, sin interrumpir la función.</p></article>
+        <article><h3>Producto y retrato</h3><p>Sesiones cuidadas de luz y encuadre para marcas y personas.</p></article>
+      </div>
+      <ol class="a24-pasos revelar">
+        <li><strong>01 · Hablamos</strong><span>Fecha, lugar y qué necesitas contar.</span></li>
+        <li><strong>02 · Rodaje</strong><span>Equipo ligero, cercanía y ojo de cine.</span></li>
+        <li><strong>03 · Entrega</strong><span>Material listo para web y redes.</span></li>
+      </ol>
+      <div class="destacado__acciones revelar">
+        <a class="boton-a24 boton-a24--rojo" href="mailto:dfilmsproductora@gmail.com?subject=Presupuesto%20corporativo%20%2F%20evento">Pedir presupuesto</a>
+        <a class="boton-a24" href="#proyectos">Ver trabajos</a>
+      </div>
+    </section>
+
+    <!-- PRENSA -->
+    <section class="bloque a24-seccion" id="prensa" aria-labelledby="tituloPrensa">
+      <p class="etiqueta revelar">Para medios y colaboraciones</p>
+      <h2 class="bloque__titulo revelar" id="tituloPrensa">Prensa</h2>
+      <p class="a24-intro revelar">FELIZ AÑO se estrena el 29 de diciembre de 2026. En la carpeta de prensa están el EPK, la ficha, el cartel oficial entero, fotogramas, logos de Dream Films y textos listos para copiar.</p>
+      <div class="destacado__acciones revelar">
+        <a class="boton-a24 boton-a24--rojo" href="https://drive.google.com/drive/folders/1VzEO1m8GBvPBKZb_22_7_6P_9h7tQOhR" target="_blank" rel="noopener">Carpeta de prensa</a>
+        <a class="boton-a24" href="mailto:dfilmsproductora@gmail.com?subject=Prensa%20y%20colaboraciones%20%C2%B7%20FELIZ%20A%C3%91O">Escribir a prensa</a>
+      </div>
+      <p class="a24-nota revelar">Dream Films es la productora audiovisual de Ángel Pérez Castillo, en Córdoba: cine, bodas, eventos y corporativo.</p>
     </section>
 
     <!-- SOBRE MÍ -->
@@ -101,12 +157,19 @@
       <p class="etiqueta revelar">¿Tienes un proyecto en mente?</p>
       <h2 class="contacto__titulo revelar" id="tituloContacto">Hablemos</h2>
       <div class="contacto__enlaces revelar" id="contactoEnlaces"></div>
+      <nav class="contacto__motivos revelar" aria-label="Contacto por motivo">
+        <a href="mailto:dfilmsproductora@gmail.com?subject=Boda%20%C2%B7%20consultar%20fecha">Bodas · consultar fecha</a>
+        <a href="mailto:dfilmsproductora@gmail.com?subject=Presupuesto%20corporativo%20%2F%20evento">Corporativo y eventos</a>
+        <a href="#prensa">Prensa y colaboraciones</a>
+        <a href="mailto:dfilmsproductora@gmail.com?subject=Festivales%20%C2%B7%20FELIZ%20A%C3%91O">Festivales</a>
+      </nav>
+      <p class="contacto__ayuda revelar">Cuéntame fecha, lugar y tipo de trabajo y te respondo con presupuesto personalizado.</p>
     </section>
   </main>
 
   <footer class="pie">
     <span>© <span id="anio"></span> <span data-nombre>Ángel Pérez Castillo</span><span data-productora></span></span>
-    <a href="#inicio">Volver arriba ↑</a>
+    <nav class="pie__nav" aria-label="Pie"><a href="#cortometrajes">Cortometrajes</a><a href="#bodas">Bodas</a><a href="#corporativo">Corporativo</a><a href="#prensa">Prensa</a><a href="#contacto">Contacto</a></nav><a href="#inicio">Volver arriba ↑</a>
   </footer>
 
   <!-- Ventana de proyecto -->
