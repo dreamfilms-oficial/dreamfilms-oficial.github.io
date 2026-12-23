@@ -90,6 +90,7 @@ window.CONTENIDO = {
       }
     ],
     etiqueta: "Cortometraje · 2026",
+    texto: "Nochevieja. Un chico ayuda a una pareja a cargar unas cosas en el ascensor hasta que ellos llegan a su planta, donde les espera la fiesta. Él sigue hasta la suya y entra en casa solo. Cansado, se hace una tila y, tras dudarlo, enciende la televisión, sabiendo lo que se va a encontrar: la celebración del Año Nuevo en directo. Mientras todo el país brinda, él se encuentra solo, sin desearlo. Con la colaboración de AFAEMO y el Teléfono de la Esperanza (717 003 717). Estreno 29 de diciembre de 2026.",
     proyecto: "FELIZ AÑO"
   },
 
