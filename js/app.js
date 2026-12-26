@@ -1128,7 +1128,7 @@
   if (location.hash.startsWith("#proyecto/")) segunHash();
   /* intro anterior sustituida por introV2 */
 })();
-introV2();
+/* Intro anterior (meteoritos, puerta «Entrar» y sonido) sustituida el 26 dic por la intro automática sin sonido de index.html. */
   function introV2() { const $ = (s, r) => (r || document).querySelector(s);
     const forzada = new URLSearchParams(location.search).has("intro");
     if (!forzada && (sessionStorage.getItem("introVista") || location.hash.startsWith("#proyecto/") || window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;

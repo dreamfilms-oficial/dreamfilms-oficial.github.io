@@ -25,17 +25,92 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:opsz,wght@9..40,300..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css?v=202612181048"> <link rel="stylesheet" href="css/futuro.css?v=202612181048"><link rel="stylesheet" href="css/infinito.css?v=202612231430"><link rel="stylesheet" href="css/a24.css?v=202612231430">
 
   <script src="contenido.js?v=202612181048" defer></script>
   <script src="fotos.js?v=202612181048" defer></script>
-  <script src="js/app.js?v=202612231450" defer></script> <script src="js/futuro.js?v=202612181048" defer></script><script src="js/infinito.js?v=202612231449" defer></script>
+  <script src="js/app.js?v=202612260912" defer></script> <script src="js/futuro.js?v=202612181048" defer></script><script src="js/infinito.js?v=202612231449" defer></script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@id":"https://dreamfilms-oficial.github.io/#dreamfilms","@type":"Organization","areaServed":[{"@type":"City","name":"Córdoba"},{"@type":"AdministrativeArea","name":"Andalucía"}],"email":"dfilmsproductora@gmail.com","founder":{"@type":"Person","name":"Ángel Pérez Castillo"},"knowsAbout":["Cine","Vídeo de bodas","Teatro","Eventos","Vídeo corporativo"],"logo":"https://dreamfilms-oficial.github.io/icono-180.png","name":"Dream Films","sameAs":["https://www.instagram.com/dreamfilms_oficial","https://www.youtube.com/@Dream_films__","https://vimeo.com/dreamfilmses","https://www.linkedin.com/in/angel-perez-castillo-filmmaker/"],"url":"https://dreamfilms-oficial.github.io/"},{"@type":"WebSite","inLanguage":"es-ES","name":"Dream Films · Productora audiovisual en Córdoba","publisher":{"@id":"https://dreamfilms-oficial.github.io/#dreamfilms"},"url":"https://dreamfilms-oficial.github.io/"}]}
   </script>
+
+  <style>
+  /* Intro aprobada 26 dic: automática, sin sonido, sin tocar nada.
+     Recorre cortometrajes, teatro, bodas, eventos/corporativo y sobre mí,
+     y se funde sola con la portada en ~9,4 s. Tocar solo la salta antes. */
+  #df-intro{position:fixed;inset:0;background:#000;z-index:999;overflow:hidden;transition:opacity .8s ease;color:#fff;font-family:Inter,system-ui,sans-serif}
+  #df-intro.gone{opacity:0;pointer-events:none}
+  .df-slide{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;box-sizing:border-box}
+  .df-slide img{max-width:min(88vw,900px);max-height:60vh;width:auto;height:auto;object-fit:contain}
+  .df-kicker{letter-spacing:.45em;font-size:12px;color:#e11;text-transform:uppercase}
+  .df-h{font-family:"Playfair Display",serif;font-size:clamp(34px,7vw,72px);font-weight:700;letter-spacing:.04em;margin:0;line-height:1.05}
+  .df-h em{color:#e11;font-style:italic}
+  .df-sub{letter-spacing:.3em;font-size:clamp(11px,2.4vw,15px);text-transform:uppercase;color:#ddd}
+  .df-logo{max-width:min(70vw,420px)}
+  .df-s1{animation:df-fade 2.1s ease both .1s}
+  .df-s2{animation:df-fade 2.45s ease both 1.85s}
+  .df-s4{animation:df-fade 1.75s ease both 3.95s}
+  .df-s5{animation:df-fade 1.75s ease both 5.35s}
+  .df-s6{animation:df-fade 1.75s ease both 6.75s}
+  .df-s7{animation:df-stay 1.4s ease both 8.15s}
+  @keyframes df-fade{0%{opacity:0;transform:scale(1.015)}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
+  @keyframes df-stay{0%{opacity:0}35%{opacity:1}100%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.df-slide{animation:none}.df-s7{opacity:1}}
+  </style>
 </head>
 <body>
+  <div id="df-intro" aria-hidden="true">
+    <section class="df-slide df-s1"><div class="df-kicker">Cortometrajes</div>
+      <img src="fotos/cortometrajes/cartel-oficial-feliz-año.jpg" alt="Cartel de FELIZ AÑO">
+      <p class="df-h">FELIZ <em>AÑO</em></p>
+      <div class="df-sub">Un cortometraje de Ángel Pérez Castillo</div></section>
+    <section class="df-slide df-s2"><div class="df-kicker">Teatro</div>
+      <img src="img/esad/01-1600.webp" alt="Los Ciegos, ESAD Córdoba">
+      <div class="df-sub">«Los Ciegos» · ESAD Córdoba</div></section>
+    <section class="df-slide df-s4"><div class="df-kicker">Bodas</div>
+      <img src="img/bodas/01-1600.webp" alt="Vídeo de bodas en Córdoba">
+      <div class="df-sub">Vídeo de bodas · Córdoba</div></section>
+    <section class="df-slide df-s5"><div class="df-kicker">Eventos · Corporativo</div>
+      <img src="img/gala/01-1600.webp" alt="Grabación de eventos en Córdoba">
+      <div class="df-sub">Eventos y empresas · Andalucía</div></section>
+    <section class="df-slide df-s6"><div class="df-kicker">Sobre mí · Proyectos</div>
+      <img src="img/_web/sobre-mi-1517.webp" alt="Ángel Pérez Castillo">
+      <div class="df-sub">Ángel Pérez Castillo · Filmmaker</div></section>
+    <section class="df-slide df-s7">
+      <img class="df-logo" src="img/logo-dream-films-sin-fondo.png" alt="Dream Films">
+      <p class="df-h">DREAM FILMS</p>
+      <div class="df-sub">Cine · Teatro · Bodas · Eventos · Corporativo</div>
+      <div class="df-sub" style="color:#e11">Productora audiovisual · Córdoba</div></section>
+  </div>
+  <script>
+  (function(){
+    var intro=document.getElementById('df-intro');
+    if(!intro) return;
+    if(location.hash.indexOf('#proyecto/')===0){intro.remove();return;}
+    document.body.classList.add('bloqueado');
+    var anims=[];
+    document.querySelectorAll('.portada,.portada *,#menu,#menu *').forEach(function(n){
+      if(n.getAnimations) n.getAnimations().forEach(function(a){anims.push(a);try{a.pause();a.currentTime=0;}catch(e){}});
+    });
+    var done=false;
+    var end=function(){
+      if(done) return; done=true;
+      intro.classList.add('gone');
+      anims.forEach(function(a){try{a.currentTime=0;a.play();}catch(e){}});
+      setTimeout(function(){
+        intro.remove();
+        var v=document.getElementById('ventanaProyecto');
+        if(!v||v.hidden) document.body.classList.remove('bloqueado');
+      },850);
+    };
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(end, reduced?1200:9400);
+    intro.addEventListener('click',end,{once:true});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')end();});
+  })();
+  </script>
+
   <a class="saltar" href="#proyectos">Saltar al contenido</a>
 
   <div class="borrador" id="borrador" hidden></div>
