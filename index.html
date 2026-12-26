@@ -58,6 +58,70 @@
   @keyframes df-stay{0%{opacity:0}35%{opacity:1}100%{opacity:1}}
   @media (prefers-reduced-motion:reduce){.df-slide{animation:none}.df-s7{opacity:1}}
   </style>
+<style>
+/* Portada profesional aprobada 26 dic (boceto), CSS acotado a .np */
+.np{--panel:#0d0d0f;--rojo:#e50914;--rojo2:#ff2a33;--blanco:#f5f1ea;--gris:#b9b3a8;--linea:rgba(245,241,234,.14);background:#050505;color:#f5f1ea;font-family:"DM Sans",sans-serif;font-weight:300;line-height:1.6}
+.np img {display:block;max-width:100%;height:auto}
+.np a {color:inherit;text-decoration:none}
+.np .wrap {width:min(1180px,92vw);margin:0 auto}
+.np h1, .np h2, .np h3 {font-family:"Playfair Display",serif;font-weight:700;line-height:1.08}
+.np h2 {font-size:clamp(2rem,5vw,3.4rem)}
+.np h2 em, .np h1 em {color:var(--rojo2);font-style:italic}
+.np .num {color:var(--rojo2);font-family:"Playfair Display",serif;font-style:italic;letter-spacing:.08em;margin-bottom:.8rem}
+.np .etiqueta {letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;color:var(--gris)}
+.np section {padding:clamp(3.5rem,8vw,6.5rem) 0;border-top:1px solid var(--linea)}
+.np .reveal {opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.np .reveal.visible {opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.np .reveal{opacity:1;transform:none;transition:none}}
+
+
+.np .hero {padding:7.5rem 0 4rem;border-top:none}
+.np .hero-grid {display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.np .hero h1 {font-size:clamp(2.6rem,6.5vw,4.8rem);margin:.9rem 0 1.1rem}
+.np .lead {font-size:clamp(1.05rem,2vw,1.25rem);color:var(--gris);max-width:34rem}
+.np .botones {display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+.np .btn {display:inline-block;padding:.95rem 1.7rem;border:1px solid var(--blanco);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.np .btn.rojo {background:var(--rojo);border-color:var(--rojo);color:#fff}
+.np .btn:hover {border-color:var(--rojo2);color:var(--rojo2)}
+.np .btn.rojo:hover {background:var(--rojo2);color:#fff}
+.np figure {border:1px solid var(--linea);background:var(--panel);padding:.6rem}
+.np figcaption {font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);padding:.8rem .2rem .2rem}
+.np .pulsa {margin-top:2.6rem;text-align:center;letter-spacing:.4em;font-size:.72rem;color:var(--gris)}
+.np .pulsa .flecha {display:block;color:var(--rojo2);font-size:1.2rem;animation:baja 1.8s ease-in-out infinite}
+@keyframes baja{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media(max-width:900px){.np .hero-grid{grid-template-columns:1fr}}
+
+.np .servicios {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;margin-top:2.4rem}
+.np .servicio {border:1px solid var(--linea);background:var(--panel);padding:1.6rem 1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.np .servicio h3 {font-size:1.45rem}
+.np .servicio p {color:var(--gris);font-size:.95rem;flex:1}
+.np .servicio a {color:var(--rojo2);letter-spacing:.14em;text-transform:uppercase;font-size:.74rem}
+
+.np .feliz {display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.np .feliz .texto p {color:var(--gris);margin-top:1rem;max-width:36rem}
+.np .feliz .texto strong {color:var(--blanco);font-weight:500}
+@media(max-width:900px){.np .feliz{grid-template-columns:1fr}.np .feliz figure{max-width:420px}}
+
+.np .trabajos {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2.4rem}
+.np .trabajo h3 {font-size:1.5rem;margin-top:1rem}
+.np .trabajo .donde {letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--rojo2);margin-top:.9rem}
+.np .trabajo p {color:var(--gris);font-size:.95rem;margin-top:.4rem}
+
+.np .confianza {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:2.4rem}
+.np .confianza article {border-left:2px solid var(--rojo);padding:.4rem 0 .4rem 1.2rem}
+.np .confianza h3 {font-size:1.25rem;margin-bottom:.4rem}
+.np .confianza p {color:var(--gris);font-size:.95rem}
+
+.np .infinito {text-align:center}
+.np .infinito img {width:min(340px,70vw);margin:0 auto 1.4rem}
+.np .ovalos {display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2.2rem}
+.np .ovalo {border:1px solid var(--linea);border-radius:50%;padding:2rem 2.6rem;font-family:"Playfair Display",serif;font-style:italic;font-size:1.25rem;background:var(--panel)}
+.np .ovalo:hover {border-color:var(--rojo)}
+.np .ovalo small {display:block;font-family:"DM Sans",sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;font-size:.64rem;color:var(--gris);margin-top:.35rem}
+
+.np .contacto {text-align:center}
+.np .contacto p {color:var(--gris);margin:1rem auto 0;max-width:34rem}
+</style>
 </head>
 <body>
   <div id="df-intro" aria-hidden="true">
@@ -116,24 +180,197 @@
   <div class="borrador" id="borrador" hidden></div>
 
   <header class="cabecera" id="cabecera">
-    <a class="cabecera__marca" href="#inicio" data-marca>Ángel Pérez Castillo</a>
+    <a class="cabecera__marca" href="#inicio" data-marca>Dream Films</a>
     <button class="cabecera__menu" id="botonMenu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span class="visualmente-oculto">Menú</span>
     </button>
     <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#cortometrajes">Cortometrajes</a>
-      <a href="#bodas">Bodas</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#feliz-año">Cine</a>
       <a href="teatro/">Teatro</a>
+      <a href="bodas/">Bodas</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#cortometrajes">Cortometrajes</a>
       <a href="#corporativo">Corporativo</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#prensa">Prensa</a>
-      <a class="menu__contacto" href="#contacto">Contacto</a>
+      <a class="menu__contacto" href="#contacto">Hablemos</a>
     </nav>
   </header>
 
   <main>
+<div class="np">
+
+<div class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="etiqueta">Dream Films · Productora audiovisual · Córdoba</p>
+      <h1>Cine, teatro y bodas contados <em>como una película</em></h1>
+      <p class="lead">Soy <strong>Ángel Pérez Castillo</strong>. Con Dream Films ruedo cortometrajes, grabo teatro en la ESAD Córdoba, filmo bodas y hago vídeo para eventos y empresas. Si tienes algo que contar, lo contamos bien.</p>
+      <div class="botones">
+        <a class="btn rojo" href="#contacto">Cuéntame tu proyecto</a>
+        <a class="btn" href="#trabajos">Ver trabajos</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/esad/01-1600.webp"
+           srcset="img/esad/01-1600.webp 1600w, img/esad/01-2400.webp 2400w"
+           sizes="(max-width:900px) 88vw, 44vw" fetchpriority="high"
+           alt="«Los Ciegos» en la ESAD Córdoba: el elenco en escena bajo un foco, fotografiado por Dream Films">
+      <figcaption>«Los Ciegos» · ESAD Córdoba · Fotografía de escena</figcaption>
+    </figure>
+  </div>
+  <p class="pulsa">PULSA<span class="flecha">↓</span></p>
+</div>
+
+<!-- 2 · Servicios -->
+<section id="servicios">
+  <div class="wrap reveal">
+    <p class="num">01 — Qué hacemos</p>
+    <h2>Servicios de <em>Dream Films</em></h2>
+    <div class="servicios">
+      <article class="servicio">
+        <p class="etiqueta">Cine</p><h3>Cortometrajes</h3>
+        <p>Dirección, cámara y montaje de piezas de ficción, del guion a la entrega final.</p>
+        <a href="#feliz-año">Ver «FELIZ AÑO» →</a>
+      </article>
+      <article class="servicio">
+        <p class="etiqueta">Teatro</p><h3>Grabación de teatro</h3>
+        <p>La función entera, tráilers y fotografía de escena, con trabajo en la ESAD Córdoba.</p>
+        <a href="teatro/">Grabación de teatro en Córdoba →</a>
+      </article>
+      <article class="servicio">
+        <p class="etiqueta">Bodas</p><h3>Vídeo de bodas</h3>
+        <p>La película de vuestro día, rodada con mirada cinematográfica en Córdoba y su provincia.</p>
+        <a href="bodas/">Vídeo de bodas en Córdoba →</a>
+      </article>
+      <article class="servicio">
+        <p class="etiqueta">Eventos</p><h3>Eventos y galas</h3>
+        <p>Cobertura audiovisual de actos culturales y galas, con vídeo resumen listo para publicar.</p>
+        <a href="#contacto">Cuéntame tu evento →</a>
+      </article>
+      <article class="servicio">
+        <p class="etiqueta">Corporativo</p><h3>Empresas y asociaciones</h3>
+        <p>Vídeos de presentación, testimonios y campañas para empresas y entidades sociales.</p>
+        <a href="#contacto">Cuéntame tu proyecto →</a>
+      </article>
+    </div>
+    <p style="color:var(--gris);margin-top:1.6rem">Cada proyecto se presupuesta a medida: cuéntanos qué quieres contar y preparamos una propuesta para ti.</p>
+  </div>
+</section>
+
+<!-- 3 · FELIZ AÑO -->
+<section id="feliz-año">
+  <div class="wrap feliz reveal">
+    <figure>
+      <img src="fotos/cortometrajes/cartel-oficial-feliz-año.jpg" loading="lazy"
+           alt="Cartel oficial de «FELIZ AÑO», cortometraje de Ángel Pérez Castillo">
+      <figcaption>Cartel oficial · «FELIZ AÑO»</figcaption>
+    </figure>
+    <div class="texto">
+      <p class="num">02 — Cine</p>
+      <h2>«FELIZ AÑO»</h2>
+      <p><strong>DREAM FILMS presenta «FELIZ AÑO», un cortometraje de Ángel Pérez Castillo.</strong> Tres minutos sobre la soledad en Nochevieja: mientras todo el mundo brinda, hay quien solo escucha la celebración de los demás.</p>
+      <p>Estreno el <strong>29 de diciembre</strong>, con la colaboración de <strong>AFAEMO</strong>, el <strong>Teléfono de la Esperanza</strong> y <strong>Cáritas Valencia</strong>.</p>
+      <p>Esta noche, llama a quien esté solo.</p>
+      <div class="botones">
+        <a class="btn rojo" href="https://www.youtube.com/@Dream_films__">Ver el teaser en YouTube</a>
+        <a class="btn" href="https://www.instagram.com/dreamfilms_oficial">Seguir el estreno</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Trabajos -->
+<section id="trabajos">
+  <div class="wrap reveal">
+    <p class="num">03 — Trabajos</p>
+    <h2>Trabajo real, <em>con nombre</em></h2>
+    <div class="trabajos">
+      <article class="trabajo">
+        <figure>
+          <img src="img/la-celestina/00-1600.webp"
+               srcset="img/la-celestina/00-1600.webp 1600w, img/la-celestina/00-2400.webp 2400w"
+               sizes="(max-width:900px) 88vw, 30vw" loading="lazy"
+               alt="«La Celestina» en la ESAD Córdoba, fotografiada por Dream Films">
+          <figcaption>«La Celestina» · ESAD Córdoba</figcaption>
+        </figure>
+        <p class="donde">ESAD Córdoba</p>
+        <h3>«La Celestina»</h3>
+        <p>Grabación y fotografía de escena de la función en la Escuela Superior de Arte Dramático de Córdoba.</p>
+      </article>
+      <article class="trabajo">
+        <figure>
+          <img src="img/esad/01-1600.webp"
+               srcset="img/esad/01-1600.webp 1600w, img/esad/01-2400.webp 2400w"
+               sizes="(max-width:900px) 88vw, 30vw" loading="lazy"
+               alt="«Los Ciegos» en la ESAD Córdoba, fotografiada por Dream Films">
+          <figcaption>«Los Ciegos» · ESAD Córdoba</figcaption>
+        </figure>
+        <p class="donde">ESAD Córdoba</p>
+        <h3>«Los Ciegos»</h3>
+        <p>La función grabada y fotografiada con la luz real del escenario, tal y como se vivió desde la butaca.</p>
+      </article>
+      <article class="trabajo">
+        <figure>
+          <img src="img/bodas/01-1600.webp"
+               srcset="img/bodas/01-800.webp 800w, img/bodas/01-1600.webp 1600w, img/bodas/01-2048.webp 2048w"
+               sizes="(max-width:900px) 88vw, 30vw" loading="lazy"
+               alt="Vídeo de boda en Córdoba, Dream Films">
+          <figcaption>Bodas · Córdoba</figcaption>
+        </figure>
+        <p class="donde">Bodas</p>
+        <h3>Vuestra película</h3>
+        <p>Bodas filmadas sin poses forzadas: el día tal como fue, para verlo toda la vida.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Confianza -->
+<section>
+  <div class="wrap reveal">
+    <p class="num">04 — Con quién trabajamos</p>
+    <h2>Confianza <em>real</em></h2>
+    <div class="confianza">
+      <article>
+        <h3>Asociaciones</h3>
+        <p>AFAEMO, el Teléfono de la Esperanza y Cáritas Valencia colaboran en «FELIZ AÑO», nuestro cortometraje sobre la soledad en Nochevieja.</p>
+      </article>
+      <article>
+        <h3>Prensa</h3>
+        <p>El Bierzo Digital publicó «FELIZ AÑO» como noticia de cabecera el 24 de diciembre de 2026.</p>
+      </article>
+      <article>
+        <h3>Escenario</h3>
+        <p>Grabación y fotografía de teatro en la ESAD Córdoba: «La Celestina», «Los Ciegos», «Tiresias» y la Gala del Teatro.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Recorre el infinito: la mecánica de siempre -->
+<section class="infinito">
+  <div class="wrap reveal">
+    <img src="img/logo-dream-films-sin-fondo.png" alt="Logo infinito de Dream Films" loading="lazy">
+    <p class="etiqueta">Dream Films · ∞</p>
+    <h2>Recorre el <em>infinito</em></h2>
+    <div class="ovalos">
+      <a class="ovalo" href="#feliz-año">Cortometrajes<small>01 — 04 · Cine</small></a>
+      <a class="ovalo" href="#trabajos">Proyectos<small>02 — 04 · Trabajos</small></a>
+      <a class="ovalo" href="#sobre-mi">Sobre mí<small>03 — 04 · Ángel Pérez Castillo</small></a>
+      <a class="ovalo" href="#contacto">Hablemos<small>04 — 04 · Contacto</small></a>
+    </div>
+  </div>
+</section>
+
+
+</div>
+<script>
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll(".np .reveal").forEach(function(el){io.observe(el);});})();
+</script>
     <!-- PORTADA -->
-    <section class="portada" id="inicio" aria-label="Portada">
+    <section class="portada" id="portada" aria-label="Portada">
       <div class="portada__fondo" id="portadaFondo"></div>
       <div class="portada__velo"></div>
       <div class="banda banda--arriba" aria-hidden="true"></div>
@@ -248,7 +485,7 @@
 
   <footer class="pie">
     <span>© <span id="anio"></span> <span data-nombre>Ángel Pérez Castillo</span><span data-productora></span></span>
-    <nav class="pie__nav" aria-label="Pie"><a href="#cortometrajes">Cortometrajes</a><a href="#bodas">Bodas</a><a href="teatro/">Teatro</a><a href="bodas/">Vídeo de bodas</a><a href="#corporativo">Corporativo</a><a href="#prensa">Prensa</a><a href="#contacto">Contacto</a></nav><a href="#inicio">Volver arriba ↑</a>
+    <nav class="pie__nav" aria-label="Pie"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#cortometrajes">Cortometrajes</a><a href="#bodas">Bodas</a><a href="teatro/">Teatro</a><a href="bodas/">Vídeo de bodas</a><a href="#corporativo">Corporativo</a><a href="#prensa">Prensa</a><a href="#contacto">Contacto</a></nav><a href="#inicio">Volver arriba ↑</a>
   </footer>
 
   <!-- Ventana de proyecto -->
