@@ -34,8 +34,10 @@ body.df-seccion-abierta #destacado{display:none}
   .destacado__cartel{max-width:340px;margin:0 auto;width:100%}
   .destacado__titulo{font-size:clamp(48px,15vw,72px)}
   .a24-seccion{padding:32px 24px}
-  .menu{gap:6px}
-  .menu>a{font-size:32px!important;line-height:1.25}
+  /* menú móvil: 10 ítems ya no caben centrados (desbordaban por arriba sin
+     poder llegar); arranca arriba, compacto y con scroll propio si hace falta */
+  .menu{gap:2px;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;padding-top:84px;padding-bottom:32px}
+  .menu>a{font-size:32px!important;line-height:1.25;padding:8px 0}
   .menu__contacto{align-self:flex-start}
   .boton-a24{width:100%}
 }
