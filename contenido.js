@@ -63,9 +63,9 @@ window.CONTENIDO = {
   proximamente: {
     titulo: "Cortometrajes",
     imagenes: [
-      { src: "fotos/cortometrajes/cartel-oficial-feliz-año.jpg", alt: "Cartel oficial de FELIZ AÑO, estreno 29 de diciembre" },
-      { src: "fotos/cortometrajes/cartel-feliz-ano.jpg", alt: "Cartel de FELIZ AÑO, estreno 29 de diciembre" },
-      { src: "fotos/cortometrajes/cartel-feliz-ano-manos.png", alt: "Cartel rojo de FELIZ AÑO, manos con una taza de tila, estreno 29 de diciembre" },
+      { src: "fotos/cortometrajes/cartel-oficial-feliz-año.jpg", alt: "Cartel oficial de FELIZ AÑO, ya disponible" },
+      { src: "fotos/cortometrajes/cartel-feliz-ano.jpg", alt: "Cartel de FELIZ AÑO, ya disponible" },
+      { src: "fotos/cortometrajes/cartel-feliz-ano-manos.png", alt: "Cartel rojo de FELIZ AÑO, manos con una taza de tila, ya disponible" },
        { src: "fotos/cortometrajes/rodaje-1-web.jpg", alt: "Claqueta del rodaje de FELIZ AÑO" },
       { src: "fotos/cortometrajes/rodaje-2-web.jpg", alt: "Manos escribiendo en la claqueta del rodaje de FELIZ AÑO" }
     ],
@@ -91,7 +91,7 @@ window.CONTENIDO = {
       }
     ],
     etiqueta: "Cortometraje · 2026",
-    texto: "Nochevieja. Un chico ayuda a una pareja a cargar unas cosas en el ascensor hasta que ellos llegan a su planta, donde les espera la fiesta. Él sigue hasta la suya y entra en casa solo. Cansado, se hace una tila y, tras dudarlo, enciende la televisión, sabiendo lo que se va a encontrar: la celebración del Año Nuevo en directo. Mientras todo el país brinda, él se encuentra solo, sin desearlo. Con la colaboración de AFAEMO y el Teléfono de la Esperanza (717 003 717). Estreno 29 de diciembre de 2026.",
+    texto: "Nochevieja. Un chico ayuda a una pareja a cargar unas cosas en el ascensor hasta que ellos llegan a su planta, donde les espera la fiesta. Él sigue hasta la suya y entra en casa solo. Cansado, se hace una tila y, tras dudarlo, enciende la televisión, sabiendo lo que se va a encontrar: la celebración del Año Nuevo en directo. Mientras todo el país brinda, él se encuentra solo, sin desearlo. Con la colaboración de AFAEMO, el Teléfono de la Esperanza (717 003 717), Cáritas Valencia, Salud Mental Burgos (PROSAME), ASDEGAL y Cáritas Regional de Andalucía. Ya disponible en YouTube e Instagram desde el 29 de diciembre de 2026; publicado por El Bierzo Digital, Malagaes y Leganews, y emitido en PTV Córdoba el 30 de diciembre.",
     proyecto: "FELIZ AÑO"
   },
 
@@ -129,7 +129,7 @@ window.CONTENIDO = {
           cliente: "",
           año: "2026",
           papel: "Dirección",
-          descripcion: "Nochevieja. Un chico ayuda a una pareja a cargar unas cosas en el ascensor hasta que ellos llegan a su planta, donde les espera la fiesta. Él sigue hasta la suya y entra en casa solo. Cansado, se hace una tila y, tras dudarlo, enciende la televisión, sabiendo lo que se va a encontrar: la celebración del Año Nuevo en directo. Mientras todo el país brinda, él se encuentra solo, sin desearlo. Cortometraje de tres minutos sobre la soledad no deseada, con la colaboración de AFAEMO y el Teléfono de la Esperanza (717 003 717). Estreno 29 de diciembre de 2026. Equipo técnico: Dirección, cámara y montaje: Ángel Pérez Castillo. Guion: Ángel Pérez Castillo y Jesús Pérez Castillo. Dirección de iluminación: Jesús Pérez Castillo. Sonido directo y postproducción de sonido: Marina López Suárez. Script y claqueta: Laura Guzmán Dorado. Traducción y subtitulado al inglés: Alessia Carozzi. Reparto: Javier Osuna Molina, Daniel Veleiro Trenas y Cristina Tabares Bernal. Ficha en Letterboxd: letterboxd.com/dreamfilmses · Vimeo: vimeo.com/dreamfilmses",
+          descripcion: "Nochevieja. Un chico ayuda a una pareja a cargar unas cosas en el ascensor hasta que ellos llegan a su planta, donde les espera la fiesta. Él sigue hasta la suya y entra en casa solo. Cansado, se hace una tila y, tras dudarlo, enciende la televisión, sabiendo lo que se va a encontrar: la celebración del Año Nuevo en directo. Mientras todo el país brinda, él se encuentra solo, sin desearlo. Cortometraje de tres minutos sobre la soledad no deseada, con la colaboración de AFAEMO, el Teléfono de la Esperanza (717 003 717), Cáritas Valencia, Salud Mental Burgos (PROSAME), ASDEGAL y Cáritas Regional de Andalucía. Ya disponible en YouTube e Instagram desde el 29 de diciembre de 2026; publicado por El Bierzo Digital, Malagaes y Leganews, y emitido en PTV Córdoba el 30 de diciembre. Equipo técnico: Dirección, cámara y montaje: Ángel Pérez Castillo. Guion: Ángel Pérez Castillo y Jesús Pérez Castillo. Dirección de iluminación: Jesús Pérez Castillo. Sonido directo y postproducción de sonido: Marina López Suárez. Script y claqueta: Laura Guzmán Dorado. Traducción y subtitulado al inglés: Alessia Carozzi. Reparto: Javier Osuna Molina, Daniel Veleiro Trenas y Cristina Tabares Bernal. Ficha en Letterboxd: letterboxd.com/dreamfilmses · Vimeo: vimeo.com/dreamfilmses",
           carpeta: "cortometrajes",
           portada: "rodaje-1-web.jpg",
           videos: []
