@@ -122,7 +122,7 @@
 .np .contacto {text-align:center}
 .np .contacto p {color:var(--gris);margin:1rem auto 0;max-width:34rem}
 </style>
-</head>
+<style id="p0-contacto">.p0-cta{position:fixed;left:0;right:0;bottom:0;z-index:999;display:none;gap:.5rem;padding:.6rem;background:rgba(0,0,0,.94);border-top:1px solid #333}.p0-cta a{flex:1;text-align:center;color:#fff;text-decoration:none;border:1px solid #666;padding:.8rem .3rem;font:500 .78rem "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}.p0-cta a:first-child{background:#c8102e;border-color:#c8102e}.p0-form{max-width:760px;margin:0 auto;text-align:left}.p0-form label{display:block;margin:1rem 0 .35rem;color:#ddd6ca}.p0-form input,.p0-form select,.p0-form textarea{width:100%;box-sizing:border-box;background:#111;color:#fff;border:1px solid #444;padding:.9rem;font:inherit}.p0-form button{margin-top:1.2rem;background:#c8102e;color:#fff;border:0;padding:1rem 1.6rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}@media(max-width:760px){.p0-cta{display:flex}body{padding-bottom:74px}}</style></head>
 <body>
   <div id="df-intro" aria-hidden="true">
     <section class="df-slide df-s1"><div class="df-kicker">Cortometrajes</div>
@@ -208,7 +208,7 @@
       <h1>Cine, teatro y bodas contados <em>como una película</em></h1>
       <p class="lead">Soy <strong>Ángel Pérez Castillo</strong>. Con Dream Films ruedo cortometrajes, grabo teatro en la ESAD Córdoba, filmo bodas y hago vídeo para eventos y empresas. Si tienes algo que contar, lo contamos bien.</p>
       <div class="botones">
-        <a class="btn rojo" href="#contacto">Cuéntame tu proyecto</a>
+        <a class="btn rojo" href="#contacto-formulario">Cuéntame tu proyecto</a><a class="btn" href="mailto:dfilmsproductora@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/dreamfilms_oficial" rel="noopener">Instagram</a>
         <a class="btn" href="#trabajos">Ver trabajos</a>
       </div>
     </div>
@@ -259,7 +259,6 @@
   </div>
 </section>
 
-<section id="negocios"><div class="wrap reveal"><p class="num">Para locales de Córdoba</p><h2>Tu negocio merece <em>verse bien</em></h2><p style="max-width:42rem;color:#ddd6ca">Vídeos promocionales para tiendas y empresas de Córdoba. Cuéntanos qué vendes y te proponemos una idea breve, con presupuesto personalizado y sin compromiso.</p><div class="botones"><a class="btn rojo" href="mailto:dfilmsproductora@gmail.com?subject=V%C3%ADdeo%20promocional%20para%20mi%20negocio&body=Hola%2C%20tengo%20un%20negocio%20en%20C%C3%B3rdoba%20y%20quiero%20un%20v%C3%ADdeo%20promocional.%20Mi%20negocio%20es%3A%20">Escríbenos</a><a class="btn" href="corporativo/">Ver vídeo para negocios</a><a class="btn" href="https://www.instagram.com/dreamfilms_oficial" rel="noopener">Instagram</a></div></div></section>
 
 <!-- 3 · FELIZ AÑO -->
 <section id="feliz-año">
@@ -351,27 +350,7 @@
   </div>
 </section>
 
-<!-- 6 · Recorre el infinito: la mecánica de siempre -->
-<section class="infinito">
-  <div class="wrap reveal">
-    <img src="img/logo-dream-films-sin-fondo.png" alt="Logo infinito de Dream Films" loading="lazy">
-    <p class="etiqueta">Dream Films · ∞</p>
-    <h2>Recorre el <em>infinito</em></h2>
-    <div class="ovalos">
-      <a class="ovalo" href="#feliz-año">Cortometrajes<small>01 — 04 · Cine</small></a>
-      <a class="ovalo" href="#trabajos">Proyectos<small>02 — 04 · Trabajos</small></a>
-      <a class="ovalo" href="#sobre-mi">Sobre mí<small>03 — 04 · Ángel Pérez Castillo</small></a>
-      <a class="ovalo" href="#contacto">Hablemos<small>04 — 04 · Contacto</small></a>
-    </div>
-  </div>
-</section>
-
-
-</div>
-<script>
-(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll(".np .reveal").forEach(function(el){io.observe(el);});})();
-</script>
-    <!-- PORTADA -->
+<!-- PORTADA -->
     <section class="portada" id="portada" aria-label="Portada">
       <div class="portada__fondo" id="portadaFondo"></div>
       <div class="portada__velo"></div>
@@ -427,28 +406,6 @@
     </section>
 
 
-    <!-- CORPORATIVO -->
-    <section class="bloque a24-seccion" id="corporativo" aria-labelledby="tituloCorporativo">
-      <p class="etiqueta revelar">Para tiendas, locales y empresas de Córdoba</p>
-      <h2 class="bloque__titulo revelar" id="tituloCorporativo">Tu negocio merece verse bien</h2>
-      <p class="a24-intro revelar">Vídeos promocionales para tiendas y empresas de Córdoba, con mirada de cine. «FELIZ AÑO» en PTV y en tres periódicos digitales, visto por miles de personas y en festivales de cine, y muchos más. Esa misma mirada, para tu negocio. Presupuesto personalizado, sin compromiso.</p>
-      <div class="a24-servicios revelar">
-        <article><h3>Anuncio de tu negocio</h3><p>Pieza corta y directa para que te vean, te recuerden y te escriban.</p></article>
-        <article><h3>Eventos</h3><p>Cobertura de galas, encuentros y actividades culturales, en foto y vídeo.</p></article>
-        <article><h3>Artes escénicas</h3><p>Teatro y danza fotografiados desde dentro, sin interrumpir la función.</p></article>
-        <article><h3>Producto y retrato</h3><p>Sesiones cuidadas de luz y encuadre para marcas y personas.</p></article>
-      </div>
-      <ol class="a24-pasos revelar">
-        <li><strong>01 · Hablamos</strong><span>Fecha, lugar y qué necesitas contar.</span></li>
-        <li><strong>02 · Rodaje</strong><span>Equipo ligero, cercanía y ojo de cine.</span></li>
-        <li><strong>03 · Entrega</strong><span>Material listo para web y redes.</span></li>
-      </ol>
-      <div class="destacado__acciones revelar">
-        <a class="boton-a24 boton-a24--rojo" href="mailto:dfilmsproductora@gmail.com?subject=V%C3%ADdeo%20promocional%20para%20mi%20negocio&body=Hola%2C%20tengo%20un%20negocio%20en%20C%C3%B3rdoba%20y%20quiero%20un%20v%C3%ADdeo%20promocional.%20Mi%20negocio%20es%3A%20">Escríbenos por tu negocio</a>
-        <a class="boton-a24" href="#proyectos">Ver trabajos</a>
-      </div>
-    </section>
-
     <!-- PRENSA -->
     <section class="bloque a24-seccion" id="prensa" aria-labelledby="tituloPrensa">
       <p class="etiqueta revelar">Para medios y colaboraciones</p>
@@ -489,7 +446,7 @@
       </nav>
       <p class="contacto__ayuda revelar">Cuéntame fecha, lugar y tipo de trabajo y te respondo con presupuesto personalizado.</p>
     </section>
-  </main>
+  <section id="contacto-formulario" aria-labelledby="tituloFormulario"><div class="wrap reveal"><p class="etiqueta">Contacto</p><h2 id="tituloFormulario">Cuéntame tu proyecto</h2><form class="p0-form" action="mailto:dfilmsproductora@gmail.com?subject=Consulta%20Dream%20Films" method="post" enctype="text/plain"><label>Tu nombre<input name="Nombre" required autocomplete="name"></label><label>Tipo de trabajo<select name="Tipo"><option>Negocio o empresa</option><option>Boda</option><option>Evento</option><option>Teatro</option><option>Cine o cortometraje</option><option>Asociación o medio</option><option>Otro</option></select></label><label>Fecha y lugar<input name="Fecha_y_lugar" placeholder="Ej.: 12 de septiembre · Córdoba"></label><label>Qué necesitas<textarea name="Mensaje" rows="5" required placeholder="Cuéntame la idea, la cobertura y cualquier detalle importante"></textarea></label><button type="submit">Enviar por correo</button><p style="color:#9a958c;margin-top:1rem">Al enviar se abrirá tu correo con el mensaje preparado. Presupuesto personalizado, sin compromiso.</p></form></div></section></main>
 
   <footer class="pie">
     <span>© <span id="anio"></span> <span data-nombre>Ángel Pérez Castillo</span><span data-productora></span></span>
@@ -514,5 +471,5 @@
   </div>
 
   <noscript><p class="sin-js">Esta web necesita JavaScript activado para mostrar los proyectos.</p></noscript>
-</body>
+<nav class="p0-cta" aria-label="Contacto rápido"><a href="mailto:dfilmsproductora@gmail.com">Email</a><a href="https://www.instagram.com/dreamfilms_oficial" rel="noopener">Instagram</a><a href="#contacto-formulario">Formulario</a></nav></body>
 </html>

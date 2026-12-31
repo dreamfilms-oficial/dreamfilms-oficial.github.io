@@ -172,7 +172,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--blanco)}
   section{padding:4.5rem 0}
 }
 </style>
-</head>
+<style id="p0-contacto">.p0-cta{position:fixed;left:0;right:0;bottom:0;z-index:999;display:none;gap:.5rem;padding:.6rem;background:rgba(0,0,0,.94);border-top:1px solid #333}.p0-cta a{flex:1;text-align:center;color:#fff;text-decoration:none;border:1px solid #666;padding:.8rem .3rem;font:500 .78rem "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}.p0-cta a:first-child{background:#c8102e;border-color:#c8102e}.p0-form{max-width:760px;margin:0 auto;text-align:left}.p0-form label{display:block;margin:1rem 0 .35rem;color:#ddd6ca}.p0-form input,.p0-form select,.p0-form textarea{width:100%;box-sizing:border-box;background:#111;color:#fff;border:1px solid #444;padding:.9rem;font:inherit}.p0-form button{margin-top:1.2rem;background:#c8102e;color:#fff;border:0;padding:1rem 1.6rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}@media(max-width:760px){.p0-cta{display:flex}body{padding-bottom:74px}}</style></head>
 <body>
 
 <header>
@@ -372,7 +372,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--blanco)}
       <a class="btn ghost" href="https://www.instagram.com/dreamfilms_oficial" rel="noopener">Instagram</a>
     </div>
   </section>
-</main>
+<section id="contacto-formulario" aria-labelledby="tituloFormulario"><div class="wrap reveal"><p class="etiqueta">Contacto</p><h2 id="tituloFormulario">Cuéntame tu proyecto</h2><form class="p0-form" action="mailto:dfilmsproductora@gmail.com?subject=Boda%20%C2%B7%20consultar%20fecha" method="post" enctype="text/plain"><label>Tu nombre<input name="Nombre" required autocomplete="name"></label><label>Tipo de trabajo<select name="Tipo"><option>Película de boda</option><option>Película y pieza corta</option><option>Fotografía</option><option>Vídeo y fotografía</option></select></label><label>Fecha y lugar<input name="Fecha_y_lugar" placeholder="Ej.: 12 de septiembre · Córdoba"></label><label>Qué necesitas<textarea name="Mensaje" rows="5" required placeholder="Cuéntame la idea, la cobertura y cualquier detalle importante"></textarea></label><button type="submit">Enviar por correo</button><p style="color:#9a958c;margin-top:1rem">Al enviar se abrirá tu correo con el mensaje preparado. Presupuesto personalizado, sin compromiso.</p></form></div></section></main>
 
 <footer>
   <span>Dream Films — Ángel Pérez Castillo · Córdoba</span>
@@ -384,5 +384,5 @@ document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-</body>
+<nav class="p0-cta" aria-label="Contacto rápido"><a href="mailto:dfilmsproductora@gmail.com">Email</a><a href="https://www.instagram.com/dreamfilms_oficial" rel="noopener">Instagram</a><a href="#contacto-formulario">Formulario</a></nav></body>
 </html>
