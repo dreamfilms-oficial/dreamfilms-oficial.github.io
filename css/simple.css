@@ -44,7 +44,7 @@ li{margin:8px 0}
 footer{max-width:1060px;margin:0 auto;padding:24px 20px 40px;color:#999;font-size:15px;border-top:1px solid #262626}
 footer p{font-size:15px;color:#999;margin:6px 0}
 .pie-enlaces a{color:#cfc8ba}
-.galeria-nota{font-size:15px;color:#bdb5a6;margin-top:-4px}
+.galeria-nota{font-size:15px;color:#bdb5a6;margin:0 0 8px}
 .galeria{display:grid;grid-template-columns:1fr;gap:28px;margin:18px 0 8px}
 .galeria figure{margin:0}
 .galeria a{display:block}
