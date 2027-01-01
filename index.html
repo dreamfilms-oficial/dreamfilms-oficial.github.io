@@ -2,8 +2,8 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dream Films · Productora audiovisual en Córdoba</title><meta name="description" content="Cine, teatro, bodas, fotografía, eventos y vídeos para negocios en Córdoba. FELIZ AÑO ya disponible.">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/simple.css?v=20270101-natural"></head>
-<body><header><a class="brand" href="./"><img src="img/logo-dream-films-sin-fondo.png" alt="Dream Films">Dream Films</a><nav><a href="#trabajo">Trabajo</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav></header><main><figure class="hero"><img src="img/esad/01-1600.webp" alt="Fotografía de escena de Los Ciegos en la ESAD Córdoba"><figcaption>«Los Ciegos» · ESAD Córdoba · Fotografía de escena</figcaption></figure>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/simple.css?v=20270101-carrusel"></head>
+<body><header><a class="brand" href="./"><img src="img/logo-dream-films-sin-fondo.png" alt="Dream Films">Dream Films</a><nav><a href="#trabajo">Trabajo</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav></header><main><figure class="hero carrusel" aria-label="Fotografías de Dream Films"><div class="carrusel-marco"><img class="activa" src="img/esad/01-1600.webp" alt="Fotografía de escena de Los Ciegos en la ESAD Córdoba" data-pie="«Los Ciegos» · ESAD Córdoba · Fotografía de escena" fetchpriority="high" decoding="async"><img src="img/la-celestina/00-1600.webp" alt="Fotografía de escena de La Celestina en la ESAD Córdoba" data-pie="«La Celestina» · ESAD Córdoba · Fotografía de escena" loading="lazy" decoding="async"><img src="img/bodas/01-1600.webp" alt="Fotografía de boda de Dream Films" data-pie="Bodas · Dream Films" loading="lazy" decoding="async"><img src="img/esad/02-1600.webp" alt="Fotografía de escena en la ESAD Córdoba" data-pie="Teatro · ESAD Córdoba · Fotografía de escena" loading="lazy" decoding="async"><img src="img/personajes/01-1600.webp" alt="Fotografía de personaje de Dream Films" data-pie="Retrato y personaje · Dream Films" loading="lazy" decoding="async"><img src="img/bodas/02-1600.webp" alt="Fotografía de boda de Dream Films" data-pie="Bodas · Dream Films" loading="lazy" decoding="async"><img src="img/la-celestina/01-1600.webp" alt="Fotografía de escena de La Celestina en la ESAD Córdoba" data-pie="«La Celestina» · ESAD Córdoba · Fotografía de escena" loading="lazy" decoding="async"><img src="img/esad/03-1600.webp" alt="Fotografía de escena en la ESAD Córdoba" data-pie="Teatro · ESAD Córdoba · Fotografía de escena" loading="lazy" decoding="async"></div><figcaption id="carrusel-pie">«Los Ciegos» · ESAD Córdoba · Fotografía de escena</figcaption></figure>
 <p class="kicker">Productora audiovisual · Córdoba</p>
 <h1>Dream Films. Cine, teatro, bodas y negocios en Córdoba.</h1>
 <p>Soy Ángel Pérez Castillo, realizador de Dream Films en Córdoba. Hago cortometrajes, grabo y fotografío teatro, filmo bodas y eventos y creo vídeos y fotografía para negocios.</p>
@@ -63,4 +63,29 @@
 </form>
 <p class="contacto-directo">O escríbeme directamente: <a href="mailto:dfilmsproductora@gmail.com">dfilmsproductora@gmail.com</a> · <a href="https://www.instagram.com/dreamfilms_oficial">Instagram @dreamfilms_oficial</a></p></section></main><footer><p>Ángel Pérez Castillo · Dream Films · Córdoba</p>
 <p class="pie-enlaces"><a href="feliz-año/">FELIZ AÑO</a> · <a href="teatro/">Teatro</a> · <a href="bodas/">Bodas</a> · <a href="corporativo/">Negocios</a> · <a href="eventos/">Eventos</a> · <a href="fotografia/">Fotografía</a></p>
-<p>Cine · Teatro · Bodas · Fotografía · Eventos · Negocios</p></footer></body></html>
+<p>Cine · Teatro · Bodas · Fotografía · Eventos · Negocios</p></footer><script>
+(function(){
+var marco=document.querySelector(".carrusel-marco");
+if(!marco)return;
+var fotos=Array.prototype.slice.call(marco.querySelectorAll("img"));
+var pie=document.getElementById("carrusel-pie");
+if(fotos.length<2||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+function mezclar(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var orden=mezclar(fotos.map(function(_,i){return i;}).filter(function(i){return i!==0;}));
+var actual=0,pos=0,pausado=false;
+fotos.forEach(function(f){var im=new Image();im.src=f.src;});
+marco.addEventListener("mouseenter",function(){pausado=true;});
+marco.addEventListener("mouseleave",function(){pausado=false;});
+marco.addEventListener("touchstart",function(){pausado=true;},{passive:true});
+marco.addEventListener("touchend",function(){pausado=false;},{passive:true});
+setInterval(function(){
+ if(pausado||document.hidden)return;
+ if(pos>=orden.length){orden=mezclar(fotos.map(function(_,i){return i;}).filter(function(i){return i!==actual;}));pos=0;}
+ var siguiente=orden[pos++];
+ fotos[actual].classList.remove("activa");
+ fotos[siguiente].classList.add("activa");
+ actual=siguiente;
+ if(pie){pie.style.opacity="0";setTimeout(function(){pie.textContent=fotos[actual].getAttribute("data-pie");pie.style.opacity="1";},500);}
+},5000);
+})();
+</script></body></html>

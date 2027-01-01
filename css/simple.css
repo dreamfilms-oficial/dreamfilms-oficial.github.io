@@ -57,3 +57,9 @@ footer p{font-size:15px;color:#999;margin:6px 0}
  .galeria{grid-template-columns:1fr 1fr;align-items:start}
  main{padding-top:40px}
 }
+
+.carrusel-marco{position:relative;aspect-ratio:3/2;background:#000;overflow:hidden}
+.carrusel-marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.carrusel-marco img.activa{opacity:1}
+#carrusel-pie{transition:opacity .5s ease}
+@media(prefers-reduced-motion:reduce){.carrusel-marco img,#carrusel-pie{transition:none}}
